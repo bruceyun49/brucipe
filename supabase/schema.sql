@@ -93,6 +93,25 @@ create table if not exists public.settings (
   value jsonb not null default '{}'::jsonb
 );
 
+-- ───────────────────────── Table access for the website
+-- Newer Supabase projects don't grant this automatically. Row Level Security below
+-- still decides exactly which rows each person can see or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.recipes, public.settings to anon, authenticated;
+grant select, insert, update, delete on public.recipes, public.favorites, public.grocery_lists, public.trips to authenticated;
+grant insert, update, delete on public.settings to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
+-- Give a profile to anyone who signed up before this file was run
+insert into public.profiles (id, display_name)
+select u.id, left(coalesce(
+    nullif(trim(u.raw_user_meta_data->>'display_name'), ''),
+    nullif(trim(u.raw_user_meta_data->>'full_name'), ''),
+    nullif(trim(u.raw_user_meta_data->>'name'), ''),
+    split_part(u.email, '@', 1), 'Cook'), 40)
+from auth.users u
+on conflict (id) do nothing;
+
 -- ───────────────────────── Access rules (Row Level Security)
 alter table public.profiles enable row level security;
 alter table public.recipes enable row level security;

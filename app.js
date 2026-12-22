@@ -468,7 +468,7 @@ function vLogin(){
 function vMe(){
  if(!S.user)return vLogin();
  const p=S.me||{};const n=S.recipes.filter(mine).length;
- return`<section class="b g"><form class="auth" id="mef"><div class="cook" style="border:0;padding:0">${av(S.user.id)}<div><h1 style="font-size:28px">${t('account')}</h1><div class="note">${esc(S.user.email||'')} · ${t('cookRecipes',n)}</div></div></div>
+ return`${notice()}<section class="b g"><form class="auth" id="mef"><div class="cook" style="border:0;padding:0">${av(S.user.id)}<div><h1 style="font-size:28px">${t('account')}</h1><div class="note">${esc(S.user.email||'')} · ${t('cookRecipes',n)}</div></div></div>
  ${S.authMsg?`<p class="msg">${esc(S.authMsg)}</p>`:''}${S.authErr?`<p class="msg err">${esc(S.authErr)}</p>`:''}
  <div><label for="m-name">${t('yourName')}</label><input id="m-name" required maxlength="40" value="${esc(p.display_name||'')}"></div>
  <div><label for="m-bio">${t('bio')}</label><textarea id="m-bio" maxlength="200" style="min-height:80px" placeholder="${t('bioPh')}">${esc(p.bio||'')}</textarea></div>
