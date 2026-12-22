@@ -20,7 +20,8 @@ function makeApi() {
     async signOut() { await sb.auth.signOut(); },
     async resetPassword(email) { must(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); },
     async updatePassword(password) { must(await sb.auth.updateUser({ password })); },
-    async profiles() { return must(await sb.from('profiles').select('id,display_name,bio,is_admin')); },
+    async profiles() { return must(await sb.from('profiles').select('id,display_name,bio,is_admin,avatar')); },
+    async removePhotos(paths) { const me = await uid(); const own = (paths || []).filter(p => p && p.startsWith(me + '/')); if (own.length) await sb.storage.from('photos').remove(own); },
     async updateProfile(p) { const id = await uid(); must(await sb.from('profiles').update(p).eq('id', id)); },
     async recipes() { return must(await sb.from('recipes').select('*').order('created_at', { ascending: false }).limit(1000)); },
     async saveRecipe(rec, id) {
@@ -102,7 +103,7 @@ doLogin:'Log in', doSignup:'Sign up', google:'Continue with Google', orEmail:'or
 resetSent:'Check your email for a link to reset your password.', confirmSent:'Almost done — check your email and tap the link to confirm your account, then log in.',
 authErr:m=>m||'Something went wrong. Try again.', newPw:'Choose a new password', setPw:'Save new password', pwSaved:'Password updated.',
 gateTitle:'Log in to use this', gateGro:'Log in to make grocery lists and keep your shopping history.', gateAdd:'Log in to add your own recipes.', gateSave:'Log in to save recipes you like.',
-account:'Your account', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
+account:'Your account', profilePhoto:'Profile photo', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
 cookPage:'Cook', noCookRecipes:'No public recipes yet.', notConfigured:'Brucipe isn’t connected to its database yet. Fill in config.js — see the README.' },
 ko: { home:'홈', recipes:'레시피', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
 heroTitle:'오늘은 뭘 만들까요?', heroSub:n=>`레시피 ${n}개가 모여 있어요. 요리 이름이나 냉장고 속 재료로 찾아보세요.`, heroEmpty:'함께 만드는 레시피북이에요. 첫 레시피를 직접 쓰거나, 링크를 붙여넣어 자동으로 채워보세요.',
@@ -144,7 +145,7 @@ doLogin:'로그인', doSignup:'가입하기', google:'Google로 계속하기', o
 resetSent:'이메일로 비밀번호 재설정 링크를 보냈어요.', confirmSent:'거의 다 됐어요! 이메일의 확인 링크를 누른 뒤 로그인하세요.',
 authErr:m=>m||'문제가 생겼어요. 다시 시도해주세요.', newPw:'새 비밀번호 정하기', setPw:'새 비밀번호 저장', pwSaved:'비밀번호를 바꿨어요.',
 gateTitle:'로그인이 필요해요', gateGro:'로그인하면 장보기 목록을 만들고 구매 기록을 남길 수 있어요.', gateAdd:'로그인하면 나만의 레시피를 추가할 수 있어요.', gateSave:'로그인하면 마음에 드는 레시피를 저장할 수 있어요.',
-account:'내 계정', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
+account:'내 계정', profilePhoto:'프로필 사진', changePhoto:'사진 바꾸기', addProfilePhoto:'사진 추가', removePhoto2:'삭제', photoUploading:'업로드 중…', photoHintP:'정사각형 사진이 가장 잘 어울려요. 내 레시피와 요리사 페이지에 표시돼요.', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
 cookPage:'요리사', noCookRecipes:'아직 공개 레시피가 없어요.', notConfigured:'Brucipe가 아직 데이터베이스에 연결되지 않았어요. config.js를 채워주세요 (README 참고).' } };
 let LANG = 'en'; try { const l = localStorage.getItem('brucipe-lang'); if (l === 'ko' || l === 'en') LANG = l; else if ((navigator.language || '').startsWith('ko')) LANG = 'ko'; } catch (e) {}
 const t = (k, ...a) => { const v = T[LANG][k] ?? T.en[k]; return typeof v === 'function' ? v(...a) : v; };
@@ -171,7 +172,9 @@ function fmtDate(iso,short){const[y,m,d]=String(iso).slice(0,10).split('-').map(
 function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 const cookName = id => (S.profiles[id] && S.profiles[id].display_name) || 'Cook';
 const avColor = id => `hsl(${hash(id)%360} 55% 45%)`;
-const av = (id, cls='') => `<span class="av ${cls}" style="background:${avColor(id||'x')}" aria-hidden="true">${esc([...cookName(id)][0]||'?')}</span>`;
+const avSrc = id => { const a = S.profiles[id] && S.profiles[id].avatar; return !a ? '' : /^https:\/\//.test(a) ? a : pURL(a); };
+const avInner = id => { const s = avSrc(id); return s ? `<img src="${esc(s)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : esc([...cookName(id)][0]||'?'); };
+const av = (id, cls='') => `<span class="av ${cls}" style="background:${avColor(id||'x')}" aria-hidden="true">${avInner(id)}</span>`;
 const mine = r => S.user && r.owner === S.user.id;
 
 /* ================= ingredient parsing ================= */
@@ -470,6 +473,9 @@ function vMe(){
  const p=S.me||{};const n=S.recipes.filter(mine).length;
  return`${notice()}<section class="b g"><form class="auth" id="mef"><div class="cook" style="border:0;padding:0">${av(S.user.id)}<div><h1 style="font-size:28px">${t('account')}</h1><div class="note">${esc(S.user.email||'')} · ${t('cookRecipes',n)}</div></div></div>
  ${S.authMsg?`<p class="msg">${esc(S.authMsg)}</p>`:''}${S.authErr?`<p class="msg err">${esc(S.authErr)}</p>`:''}
+ <div><label>${t('profilePhoto')}</label><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="width:88px;height:88px;display:block">${av(S.user.id,'xl')}</span>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn sm red" for="m-ph" style="margin:0;cursor:pointer">${avSrc(S.user.id)?t('changePhoto'):t('addProfilePhoto')}</label>${avSrc(S.user.id)?`<button type="button" class="btn sm ghost" id="avrm">${t('removePhoto2')}</button>`:''}</div></div>
+ <input id="m-ph" type="file" accept="image/*" hidden><p class="hint" id="avst">${t('photoHintP')}</p></div>
  <div><label for="m-name">${t('yourName')}</label><input id="m-name" required maxlength="40" value="${esc(p.display_name||'')}"></div>
  <div><label for="m-bio">${t('bio')}</label><textarea id="m-bio" maxlength="200" style="min-height:80px" placeholder="${t('bioPh')}">${esc(p.bio||'')}</textarea></div>
  <div class="acts"><button class="btn red">${t('saveProfile')}</button><a class="btn ghost" href="#u-${esc(S.user.id)}">${t('viewMyPage')}</a></div>
@@ -483,7 +489,7 @@ let lastView='';
 function renderNav(){
  document.documentElement.lang=LANG;
  document.querySelectorAll('nav [data-k]').forEach(a=>a.textContent=t(a.dataset.k));$('#lang').textContent=t('langBtn');
- $('#acct').innerHTML=S.user?`<a class="acct av" href="#me" style="background:${avColor(S.user.id)};color:#fff" aria-label="${t('account')}">${esc([...cookName(S.user.id)][0]||'?')}</a>`:`<a class="acct login" href="#login">${t('login')}</a>`;
+ $('#acct').innerHTML=S.user?`<a class="acct av" href="#me" style="background:${avColor(S.user.id)};color:#fff" aria-label="${t('account')}">${avInner(S.user.id)}</a>`:`<a class="acct login" href="#login">${t('login')}</a>`;
  const[v]=route();document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='recipe'||v==='cook'?'recipes':v==='edit'?'add':v==='history'?'grocery':v)));}
 function render(keepScroll){
  renderNav();
@@ -548,6 +554,22 @@ async function saveRecipe(e){e.preventDefault();readForm();const d=S.draft,st=$(
  try{const id=await API.saveRecipe(rec,d._for==='new'?null:d._for);S.draft=null;await reload();location.hash='r-'+id}
  catch(err){$('#save').disabled=false;st.hidden=false;st.textContent=t('errSave',err&&err.message)}}
 
+/* ================= profile photo ================= */
+async function squareJpeg(file,size=480){const img=await createImageBitmap(file);const s=Math.min(img.width,img.height);
+ const c=document.createElement('canvas');c.width=c.height=Math.min(size,s);
+ c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,c.width,c.height);
+ return await new Promise(r=>c.toBlob(r,'image/jpeg',.88))}
+async function setAvatar(file){
+ const st=$('#avst');S.authErr='';S.authMsg='';
+ const old=S.profiles[S.user.id]&&S.profiles[S.user.id].avatar;
+ try{let path='';
+  if(file){if(st)st.textContent=t('photoUploading');path=await API.uploadPhoto(await squareJpeg(file))}
+  await API.updateProfile({avatar:path});
+  if(old&&!/^https:/.test(old))API.removePhotos([old]).catch(()=>{});
+  await reload();S.authMsg=t('profileSaved')}
+ catch(e){S.authErr=t('authErr',e&&e.message)}
+ render(true)}
+
 /* ================= grocery ================= */
 let gTimer=0;
 function saveGro(){if(!S.user)return;clearTimeout(gTimer);gTimer=setTimeout(async()=>{try{await API.saveGrocery({sel:S.gro.sel,chk:S.gro.chk,extra:S.gro.extra})}catch(e){S.err=t('errGro');render(true)}},500)}
@@ -592,6 +614,7 @@ app.addEventListener('change',e=>{const x=e.target;
  if(x.id==='sort'){S.sort=x.value;render(true)}if(x.id==='hsort'){S.hsort=x.value;render(true)}
  if(x.id==='sv-date')S.svDate=x.value;if(x.name==='svw'){S.svWhat=x.value;render(true)}if(x.id==='sv-clear')S.svClear=x.checked;
  if(x.id==='f-ph'&&x.files.length){addPhotos([...x.files]);x.value=''}
+ if(x.id==='m-ph'&&x.files.length){setAvatar(x.files[0]);x.value=''}
  if(x.dataset.sel){const id=x.dataset.sel;if(x.checked)S.gro.sel[id]=1;else delete S.gro.sel[id];if(x.checked&&S.gq)S.gq='';render(true);saveGro()}
  if(x.dataset.chk!=null){const k=x.dataset.chk;if(x.checked)S.gro.chk[k]=true;else delete S.gro.chk[k];render(true);saveGro()}
  if(x.dataset.ex!=null){S.gro.extra[+x.dataset.ex].done=x.checked;render(true);saveGro()}});
@@ -644,6 +667,7 @@ app.addEventListener('click',async e=>{
  if(b.id==='svopen'){S.saveOpen=!S.saveOpen;S.flash='';S.svWhat=null;render(true)}if(b.id==='svx'){S.saveOpen=false;render(true)}if(b.id==='svgo')saveTrip(b);
  if(b.dataset.hv){S.hv=b.dataset.hv;render(true)}if(b.dataset.deltrip){S.delTrip=b.dataset.deltrip;render(true)}if(b.id==='dtno'){S.delTrip=null;render(true)}
  if(b.id==='dtyes'){const id=S.delTrip;S.delTrip=null;try{await API.deleteTrip(id);S.trips=S.trips.filter(x=>x.id!==id)}catch(err){S.err=t('errDel')}render(true)}
+ if(b.id==='avrm'){setAvatar(null);return}
  if(b.id==='logout'){await API.signOut();location.hash='home'}});
 
 /* ================= boot ================= */

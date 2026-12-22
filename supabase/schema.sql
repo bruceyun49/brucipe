@@ -8,21 +8,29 @@ create table if not exists public.profiles (
   display_name text not null default 'Cook' check (char_length(display_name) between 1 and 40),
   bio text not null default '' check (char_length(bio) <= 200),
   is_admin boolean not null default false,
+  avatar text not null default '',
   created_at timestamptz not null default now()
 );
+
+-- Profile photo: a path in the photos bucket, or a Google photo link
+alter table public.profiles add column if not exists avatar text not null default '';
+alter table public.profiles drop constraint if exists profiles_avatar_check;
+alter table public.profiles add constraint profiles_avatar_check
+  check (avatar = '' or avatar like 'https://%' or avatar ~ '^[0-9a-f-]{36}/[^/]+$');
 
 -- Create a profile automatically when someone signs up
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.profiles (id, display_name)
+  insert into public.profiles (id, display_name, avatar)
   values (
     new.id,
     left(coalesce(
       nullif(trim(new.raw_user_meta_data->>'display_name'), ''),
       nullif(trim(new.raw_user_meta_data->>'full_name'), ''),   -- Google sign-in
       nullif(trim(new.raw_user_meta_data->>'name'), ''),
-      split_part(new.email, '@', 1), 'Cook'), 40)
+      split_part(new.email, '@', 1), 'Cook'), 40),
+    case when new.raw_user_meta_data->>'avatar_url' like 'https://%' then left(new.raw_user_meta_data->>'avatar_url', 500) else '' end
   )
   on conflict (id) do nothing;
   return new;
@@ -112,6 +120,11 @@ select u.id, left(coalesce(
 from auth.users u
 on conflict (id) do nothing;
 
+-- Use the Google photo for anyone who hasn't set their own
+update public.profiles p set avatar = left(u.raw_user_meta_data->>'avatar_url', 500)
+from auth.users u
+where u.id = p.id and p.avatar = '' and u.raw_user_meta_data->>'avatar_url' like 'https://%';
+
 -- ───────────────────────── Access rules (Row Level Security)
 alter table public.profiles enable row level security;
 alter table public.recipes enable row level security;
@@ -127,7 +140,7 @@ drop policy if exists "edit own profile" on public.profiles;
 create policy "edit own profile" on public.profiles for update to authenticated
   using (id = auth.uid()) with check (id = auth.uid());
 revoke update on public.profiles from anon, authenticated;
-grant update (display_name, bio) on public.profiles to authenticated;
+grant update (display_name, bio, avatar) on public.profiles to authenticated;
 
 -- Recipes: public ones are visible to everyone; private ones only to their owner
 drop policy if exists "read recipes" on public.recipes;
