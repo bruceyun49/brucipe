@@ -27,7 +27,7 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 nav .wrap{display:flex;align-items:center;gap:6px;min-height:60px;overflow-x:auto}
-nav .logo{font-family:var(--font);font-weight:700;letter-spacing:-.02em;font-size:20px;margin-right:auto;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+nav .logo{font-family:'Baloo 2',var(--font);font-weight:800;letter-spacing:0;font-size:26px;line-height:1;margin-right:auto;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
 nav .tabs{display:flex;gap:2px}
 nav .tabs a{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;white-space:nowrap;font-size:15px}
 nav .tabs a svg{display:none}
