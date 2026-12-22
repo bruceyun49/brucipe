@@ -201,3 +201,6 @@ create policy "update own photos" on storage.objects for update to authenticated
 drop policy if exists "delete own photos" on storage.objects;
 create policy "delete own photos" on storage.objects for delete to authenticated
   using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Refresh Supabase's API so new columns (like avatar) work right away
+notify pgrst, 'reload schema';

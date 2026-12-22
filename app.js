@@ -20,7 +20,11 @@ function makeApi() {
     async signOut() { await sb.auth.signOut(); },
     async resetPassword(email) { must(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); },
     async updatePassword(password) { must(await sb.auth.updateUser({ password })); },
-    async profiles() { return must(await sb.from('profiles').select('id,display_name,bio,is_admin,avatar')); },
+    async profiles() {
+      const r = await sb.from('profiles').select('id,display_name,bio,is_admin,avatar');
+      if (!r.error) return r.data;
+      return must(await sb.from('profiles').select('id,display_name,bio,is_admin')); // database not updated yet
+    },
     async removePhotos(paths) { const me = await uid(); const own = (paths || []).filter(p => p && p.startsWith(me + '/')); if (own.length) await sb.storage.from('photos').remove(own); },
     async updateProfile(p) { const id = await uid(); must(await sb.from('profiles').update(p).eq('id', id)); },
     async recipes() { return must(await sb.from('recipes').select('*').order('created_at', { ascending: false }).limit(1000)); },
@@ -68,7 +72,7 @@ heroTitle:'What are we cooking today?', heroSub:n=>`${n} recipe${n>1?'s':''} fro
 searchPh:'Search recipes or ingredients…', addNew:'+ Add new recipe', makeList:'Make grocery list',
 spotlight:'Spotlight', spotPinned:'Featured', byCook:n=>`by ${n}`, cookRecipes:n=>`${n} recipe${n>1?'s':''}`, seeCook:n=>`See all of ${n}'s recipes →`, moreFrom:n=>`More from ${n}`,
 cooks:'Cooks', recent:'Recently added', seeAll:'See all', noRecipes:'No recipes yet', noRecipesHint:'Tap “+ Add new recipe” to start the collection.',
-all:'All', scopeAll:'Everyone', scopeMine:'My recipes', scopeSaved:'Saved', searchNameIng:'Search name or ingredient…', sNew:'Newest', sAz:'A–Z', sEasy:'Easiest', sHard:'Hardest', sortL:'Sort',
+all:'All', scopeAll:'Everyone', scopeMine:'My recipes', nameRecipes:n=>`${n}'s Recipes`, scopeSaved:'Saved', searchNameIng:'Search name or ingredient…', sNew:'Newest', sAz:'A–Z', sEasy:'Easiest', sHard:'Hardest', sortL:'Sort',
 nothing:'Nothing matches', nothingHint:'Try another word or category.', addFirst:'Add your first one',
 notFound:'Recipe not found', back:'Back to recipes', loading:'Loading…', allRecipes:'← All recipes',
 level:'Level', time:'Time', serves:'Serves', min:'min', onList:'✓ On grocery list', addList:'+ Add to grocery list', edit:'Edit', del:'Delete',
@@ -103,14 +107,14 @@ doLogin:'Log in', doSignup:'Sign up', google:'Continue with Google', orEmail:'or
 resetSent:'Check your email for a link to reset your password.', confirmSent:'Almost done — check your email and tap the link to confirm your account, then log in.',
 authErr:m=>m||'Something went wrong. Try again.', newPw:'Choose a new password', setPw:'Save new password', pwSaved:'Password updated.',
 gateTitle:'Log in to use this', gateGro:'Log in to make grocery lists and keep your shopping history.', gateAdd:'Log in to add your own recipes.', gateSave:'Log in to save recipes you like.',
-account:'Your account', profilePhoto:'Profile photo', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
+account:'Your account', profilePhoto:'Profile photo', needSchema:'Profile photos need a database update: run supabase/schema.sql again in the Supabase SQL Editor.', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
 cookPage:'Cook', noCookRecipes:'No public recipes yet.', notConfigured:'Brucipe isn’t connected to its database yet. Fill in config.js — see the README.' },
 ko: { home:'홈', recipes:'레시피', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
 heroTitle:'오늘은 뭘 만들까요?', heroSub:n=>`레시피 ${n}개가 모여 있어요. 요리 이름이나 냉장고 속 재료로 찾아보세요.`, heroEmpty:'함께 만드는 레시피북이에요. 첫 레시피를 직접 쓰거나, 링크를 붙여넣어 자동으로 채워보세요.',
 searchPh:'레시피나 재료 검색…', addNew:'+ 새 레시피 추가', makeList:'장보기 목록 만들기',
 spotlight:'오늘의 스포트라이트', spotPinned:'추천', byCook:n=>`${n}님의 레시피`, cookRecipes:n=>`레시피 ${n}개`, seeCook:n=>`${n}님의 레시피 모두 보기 →`, moreFrom:n=>`${n}님의 다른 레시피`,
 cooks:'요리하는 사람들', recent:'최근 추가', seeAll:'전체 보기', noRecipes:'아직 레시피가 없어요', noRecipesHint:'“+ 새 레시피 추가”를 눌러 시작해보세요.',
-all:'전체', scopeAll:'모두', scopeMine:'내 레시피', scopeSaved:'저장함', searchNameIng:'요리 이름이나 재료 검색…', sNew:'최신순', sAz:'이름순', sEasy:'쉬운 순', sHard:'어려운 순', sortL:'정렬',
+all:'전체', scopeAll:'모두', scopeMine:'내 레시피', nameRecipes:n=>`${n}님의 레시피`, scopeSaved:'저장함', searchNameIng:'요리 이름이나 재료 검색…', sNew:'최신순', sAz:'이름순', sEasy:'쉬운 순', sHard:'어려운 순', sortL:'정렬',
 nothing:'찾는 레시피가 없어요', nothingHint:'다른 단어나 카테고리로 찾아보세요.', addFirst:'첫 레시피 추가하기',
 notFound:'레시피를 찾을 수 없어요', back:'레시피 목록으로', loading:'불러오는 중…', allRecipes:'← 전체 레시피',
 level:'난이도', time:'시간', serves:'인분', min:'분', onList:'✓ 장보기 목록에 있음', addList:'+ 장보기 목록에 추가', edit:'수정', del:'삭제',
@@ -145,7 +149,7 @@ doLogin:'로그인', doSignup:'가입하기', google:'Google로 계속하기', o
 resetSent:'이메일로 비밀번호 재설정 링크를 보냈어요.', confirmSent:'거의 다 됐어요! 이메일의 확인 링크를 누른 뒤 로그인하세요.',
 authErr:m=>m||'문제가 생겼어요. 다시 시도해주세요.', newPw:'새 비밀번호 정하기', setPw:'새 비밀번호 저장', pwSaved:'비밀번호를 바꿨어요.',
 gateTitle:'로그인이 필요해요', gateGro:'로그인하면 장보기 목록을 만들고 구매 기록을 남길 수 있어요.', gateAdd:'로그인하면 나만의 레시피를 추가할 수 있어요.', gateSave:'로그인하면 마음에 드는 레시피를 저장할 수 있어요.',
-account:'내 계정', profilePhoto:'프로필 사진', changePhoto:'사진 바꾸기', addProfilePhoto:'사진 추가', removePhoto2:'삭제', photoUploading:'업로드 중…', photoHintP:'정사각형 사진이 가장 잘 어울려요. 내 레시피와 요리사 페이지에 표시돼요.', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
+account:'내 계정', profilePhoto:'프로필 사진', needSchema:'프로필 사진을 쓰려면 데이터베이스 업데이트가 필요해요: Supabase SQL Editor에서 supabase/schema.sql을 다시 실행해주세요.', changePhoto:'사진 바꾸기', addProfilePhoto:'사진 추가', removePhoto2:'삭제', photoUploading:'업로드 중…', photoHintP:'정사각형 사진이 가장 잘 어울려요. 내 레시피와 요리사 페이지에 표시돼요.', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
 cookPage:'요리사', noCookRecipes:'아직 공개 레시피가 없어요.', notConfigured:'Brucipe가 아직 데이터베이스에 연결되지 않았어요. config.js를 채워주세요 (README 참고).' } };
 let LANG = 'en'; try { const l = localStorage.getItem('brucipe-lang'); if (l === 'ko' || l === 'en') LANG = l; else if ((navigator.language || '').startsWith('ko')) LANG = 'ko'; } catch (e) {}
 const t = (k, ...a) => { const v = T[LANG][k] ?? T.en[k]; return typeof v === 'function' ? v(...a) : v; };
@@ -170,7 +174,8 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function isoToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function fmtDate(iso,short){const[y,m,d]=String(iso).slice(0,10).split('-').map(Number);if(!y)return iso;return new Date(y,m-1,d).toLocaleDateString(LANG==='ko'?'ko-KR':'en-US',short?{month:'short',day:'numeric'}:{year:'numeric',month:'short',day:'numeric',weekday:'short'})}
 function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
-const cookName = id => (S.profiles[id] && S.profiles[id].display_name) || 'Cook';
+const selfName = () => { const u = S.user || {}, m = u.user_metadata || {}; return (m.display_name || m.full_name || m.name || (u.email || '').split('@')[0] || '').trim(); };
+const cookName = id => (S.profiles[id] && S.profiles[id].display_name) || (S.user && id === S.user.id && selfName()) || 'Cook';
 const avColor = id => `hsl(${hash(id)%360} 55% 45%)`;
 const avSrc = id => { const a = S.profiles[id] && S.profiles[id].avatar; return !a ? '' : /^https:\/\//.test(a) ? a : pURL(a); };
 const avInner = id => { const s = avSrc(id); return s ? `<img src="${esc(s)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : esc([...cookName(id)][0]||'?'); };
@@ -310,8 +315,8 @@ function vList(){
  let rs=base.filter(r=>tyOk(r)&&(S.cat==='All'||(r.category||'Other')===S.cat)&&matches(r,S.q));
  const so={new:(a,b)=>(b.created_at||'').localeCompare(a.created_at||''),az:(a,b)=>a.title.localeCompare(b.title),easy:(a,b)=>(a.level||1)-(b.level||1)||a.title.localeCompare(b.title),hard:(a,b)=>(b.level||1)-(a.level||1)||a.title.localeCompare(b.title)};
  rs.sort(so[S.sort]);
- return`${notice()}<section class="b g"><div class="wrap"><div class="row"><h1>${t('recipes')}</h1><a class="btn red sm" href="#add">${t('add')}</a></div>
- ${S.user?`<div class="seg" role="group" style="margin-bottom:14px">${[['all',t('scopeAll')],['mine',t('scopeMine')],['saved',t('scopeSaved')]].map(([k,l])=>`<button data-scope="${k}" class="${S.scope===k?'on':''}">${l}</button>`).join('')}</div>`:''}
+ return`${notice()}<section class="b g"><div class="wrap"><div class="row"><h1>${S.user&&S.scope==='mine'?esc(t('nameRecipes',cookName(S.user.id))):t('recipes')}</h1><a class="btn red sm" href="#add">${t('add')}</a></div>
+ ${S.user?`<div class="seg" role="group" style="margin-bottom:14px">${[['all',t('scopeAll')],['mine',esc(t('nameRecipes',cookName(S.user.id)))],['saved',t('scopeSaved')]].map(([k,l])=>`<button data-scope="${k}" class="${S.scope===k?'on':''}">${l}</button>`).join('')}</div>`:''}
  <div class="tools"><div class="search">${SRCH}<input id="lq" type="search" value="${esc(S.q)}" placeholder="${t('searchNameIng')}" aria-label="${t('searchNameIng')}" style="border-color:var(--line)"></div>
  <select id="sort" aria-label="${t('sortL')}"><option value="new">${t('sNew')}</option><option value="az">${t('sAz')}</option><option value="easy">${t('sEasy')}</option><option value="hard">${t('sHard')}</option></select></div>
  <div class="chips" style="margin-bottom:10px">${types.map(x=>`<button class="chip ${x===S.type?'on':''}" data-tchip="${esc(x)}">${esc(x==='All'?t('all'):x==='none'?t('noType'):typeName(x))}</button>`).join('')}</div>
@@ -567,7 +572,7 @@ async function setAvatar(file){
   await API.updateProfile({avatar:path});
   if(old&&!/^https:/.test(old))API.removePhotos([old]).catch(()=>{});
   await reload();S.authMsg=t('profileSaved')}
- catch(e){S.authErr=t('authErr',e&&e.message)}
+ catch(e){S.authErr=/avatar/.test((e&&e.message)||'')?t('needSchema'):t('authErr',e&&e.message)}
  render(true)}
 
 /* ================= grocery ================= */
