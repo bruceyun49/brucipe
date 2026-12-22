@@ -1,0 +1,6 @@
+// Fill these in from Supabase → Project Settings → API (see README step 3).
+// The "anon public" key is meant to be public — your data is protected by the access rules in schema.sql.
+window.BRUCIPE_CONFIG = {
+  url: "https://YOUR-PROJECT.supabase.co",
+  anonKey: "YOUR-ANON-PUBLIC-KEY",
+};

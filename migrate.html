@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brucipe — bring over my recipes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="b g"><div class="auth" style="max-width:560px">
+<h1>Bring over my recipes</h1>
+<p>This copies the recipes from your Claude version of Brucipe (with their photos) into your new account. Run it once, after you've signed up and logged in.</p>
+<div id="out" class="msg">Checking…</div>
+<button class="btn red" id="go" hidden>Import my recipes</button>
+<a class="btn ghost" href="index.html">Open Brucipe</a>
+</div></section>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const C = window.BRUCIPE_CONFIG, out = document.getElementById('out'), go = document.getElementById('go');
+const say = (t, err) => { out.textContent = t; out.className = 'msg' + (err ? ' err' : ''); };
+const sb = supabase.createClient(C.url, C.anonKey);
+let user = null, recipes = [];
+(async () => {
+  try {
+    user = (await sb.auth.getSession()).data.session?.user;
+    if (!user) { say('Please log in to Brucipe first, then come back to this page.', 1); return; }
+    recipes = await (await fetch('migrate/recipes.json')).json();
+    const { data: mine } = await sb.from('recipes').select('title').eq('owner', user.id);
+    const have = new Set((mine || []).map(r => r.title));
+    recipes = recipes.filter(r => !have.has(r.title));
+    if (!recipes.length) { say('All of your recipes are already in your account. Nothing to do.'); return; }
+    say(`Ready to import ${recipes.length} recipe${recipes.length > 1 ? 's' : ''} for ${user.email}: ${recipes.map(r => r.title).join(', ')}.`);
+    go.hidden = false;
+  } catch (e) { say('Something went wrong: ' + (e.message || e), 1); }
+})();
+go.addEventListener('click', async () => {
+  go.disabled = true; let n = 0;
+  for (const r of recipes) {
+    try {
+      say(`Importing ${r.title}…`);
+      const photos = [];
+      for (const f of r.photo_files || []) {
+        const blob = await (await fetch('migrate/photos/' + f)).blob();
+        const path = `${user.id}/${crypto.randomUUID()}.jpg`;
+        const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' });
+        if (!error) photos.push(path);
+      }
+      const { photo_files, ...rec } = r;
+      const { error } = await sb.from('recipes').insert({ ...rec, photos, is_public: true });
+      if (error) throw error;
+      n++;
+    } catch (e) { say(`Couldn't import ${r.title}: ${e.message || e}`, 1); go.disabled = false; return; }
+  }
+  say(`Done — imported ${n} recipe${n > 1 ? 's' : ''}. You can open Brucipe now.`);
+  go.hidden = true;
+});
+}
+</script>
+</body>
+</html>

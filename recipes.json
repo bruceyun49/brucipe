@@ -1,0 +1,265 @@
+[
+ {
+  "title": "Turkish Pasta",
+  "type": "Main Dish",
+  "category": "Mediterranean",
+  "level": 2,
+  "time_min": 30,
+  "servings": 2,
+  "ingredients": [
+   {
+    "n": "plain whole-milk Greek yogurt",
+    "q": 1,
+    "q2": null,
+    "t": "1 cup plain whole-milk Greek yogurt",
+    "u": "cup"
+   },
+   {
+    "n": "garlic, finely grated",
+    "q": 2,
+    "q2": 3,
+    "t": "2 to 3 cloves garlic, finely grated",
+    "u": "clove"
+   },
+   {
+    "n": "kosher salt, divided",
+    "q": 2,
+    "q2": null,
+    "t": "2 tsp kosher salt, divided",
+    "u": "tsp"
+   },
+   {
+    "n": "unsalted butter",
+    "q": 4,
+    "q2": null,
+    "t": "4 tbsp unsalted butter",
+    "u": "tbsp"
+   },
+   {
+    "n": "tomato paste",
+    "q": 1,
+    "q2": null,
+    "t": "1 tbsp tomato paste",
+    "u": "tbsp"
+   },
+   {
+    "n": "red pepper flakes",
+    "q": 1,
+    "q2": null,
+    "t": "1 tsp red pepper flakes",
+    "u": "tsp"
+   },
+   {
+    "n": "80% lean ground beef",
+    "q": 1,
+    "q2": null,
+    "t": "1 lb 80% lean ground beef",
+    "u": "lb"
+   },
+   {
+    "n": "finely chopped white or yellow onion",
+    "q": 0.5,
+    "q2": null,
+    "t": "½ cup finely chopped white or yellow onion",
+    "u": "cup"
+   },
+   {
+    "n": "freshly ground black pepper",
+    "q": 1,
+    "q2": null,
+    "t": "1 tsp freshly ground black pepper",
+    "u": "tsp"
+   },
+   {
+    "n": "dried pasta, preferably conchiglie, mezze rigatoni, or cavatappi",
+    "q": 1,
+    "q2": null,
+    "t": "1 lb dried pasta, preferably conchiglie, mezze rigatoni, or cavatappi",
+    "u": "lb"
+   },
+   {
+    "n": "roughly chopped fresh parsley",
+    "q": 0.5,
+    "q2": null,
+    "t": "½ cup roughly chopped fresh parsley",
+    "u": "cup"
+   }
+  ],
+  "steps": [
+   "Make the garlic-yogurt sauce: In a small bowl, stir together the yogurt, grated garlic, and 1/2 teaspoon salt until well combined. Set aside.",
+   "Make the tomato butter: Melt the butter in a large frying pan over medium heat. Once melted, add the tomato paste and red pepper flakes and stir well. Cook, stirring often, until the tomato paste starts to stick to the bottom of the pan and the butter has taken on a red color, about 2 minutes.",
+   "Transfer the tomato butter to a small bowl. Carefully wipe out the pan with a paper towel to remove the residual butter and tomato paste; there’s no need for it to be perfectly clean.",
+   "Brown the beef: Set the wiped out frying pan over medium-high heat and add the ground beef and onions. Season with 1 1/2 teaspoons salt and the pepper and cook, breaking up the meat with a spatula and stirring it often, until the beef is no longer pink and becoming crispy, about 10 minutes.",
+   "Meanwhile, cook the pasta: While the beef is cooking, bring a large, covered pot of water to a boil over high heat. Once the water is boiling, season with plenty of salt and cook the pasta to al dente according to the package instructions. Drain well in a colander or sieve.",
+   "Assemble and serve: Portion the pasta onto serving plates. Top each portion equally with the yogurt sauce, beef, and a generous drizzle of the tomato butter. Sprinkle with plenty of the chopped parsley and serve immediately."
+  ],
+  "notes": "",
+  "source": "https://www.simplyrecipes.com/turkish-pasta-recipe-11751115",
+  "photo_files": [
+   "776cb0cca5ca8789963fb35054dfff9a.jpg"
+  ],
+  "created_at": "2026-12-18T00:03:57.506000+00:00"
+ },
+ {
+  "title": "Tuna Mayo Udon",
+  "type": "Main Dish",
+  "category": "Japanese",
+  "level": 1,
+  "time_min": 20,
+  "servings": 1,
+  "ingredients": [
+   {
+    "n": "Frozen Udon",
+    "q": 1,
+    "q2": null,
+    "t": "1 Frozen Udon",
+    "u": ""
+   },
+   {
+    "n": "Canned tuna",
+    "q": 1,
+    "q2": null,
+    "t": "1 Canned tuna",
+    "u": ""
+   },
+   {
+    "n": "Mayonnaise",
+    "q": 2,
+    "q2": null,
+    "t": "2 tbsp Mayonnaise",
+    "u": "tbsp"
+   },
+   {
+    "n": "Hontzuyu",
+    "q": 1,
+    "q2": null,
+    "t": "1 tbsp Hontzuyu",
+    "u": "tbsp"
+   },
+   {
+    "n": "Green Onion",
+    "q": null,
+    "q2": null,
+    "t": "Green Onion",
+    "u": ""
+   },
+   {
+    "n": "Sesame seeds",
+    "q": null,
+    "q2": null,
+    "t": "Sesame seeds",
+    "u": ""
+   }
+  ],
+  "steps": [
+   "Boil water and cook Udon for two minutes.",
+   "Drain out the udon and rinse with cold water.",
+   "Add tuna, mayo, hontzuyu and mix it.",
+   "Add green onion and sesame seeds as garnish."
+  ],
+  "notes": "",
+  "source": "",
+  "photo_files": [
+   "746f8fe9d21816be12ebc90b8c5394a3.jpg"
+  ],
+  "created_at": "2026-12-17T23:55:08.384000+00:00"
+ },
+ {
+  "title": "Kimchi Jjigae",
+  "type": "Main Dish",
+  "category": "Korean",
+  "level": 1,
+  "time_min": 20,
+  "servings": 1,
+  "ingredients": [
+   {
+    "n": "Pork",
+    "q": 300,
+    "q2": null,
+    "t": "300 g Pork",
+    "u": "g"
+   },
+   {
+    "n": "Water",
+    "q": 550,
+    "q2": null,
+    "t": "550 ml Water",
+    "u": "ml"
+   },
+   {
+    "n": "Anchovy Sauce",
+    "q": 1,
+    "q2": null,
+    "t": "1 tsp Anchovy Sauce",
+    "u": "tsp"
+   },
+   {
+    "n": "Kimchi",
+    "q": 1,
+    "q2": null,
+    "t": "1 bowl Kimchi",
+    "u": "bowl"
+   },
+   {
+    "n": "Tofu",
+    "q": 1,
+    "q2": null,
+    "t": "1 box Tofu",
+    "u": "box"
+   },
+   {
+    "n": "Gookganjang (soup soy sauce)",
+    "q": 1,
+    "q2": null,
+    "t": "1 tsp Gookganjang (soup soy sauce)",
+    "u": "tsp"
+   },
+   {
+    "n": "Gochu Powder",
+    "q": 1,
+    "q2": null,
+    "t": "1 tsp Gochu Powder",
+    "u": "tsp"
+   },
+   {
+    "n": "Minced Garlic",
+    "q": 1,
+    "q2": null,
+    "t": "1 tsp Minced Garlic",
+    "u": "tsp"
+   },
+   {
+    "n": "Msg",
+    "q": 1,
+    "q2": null,
+    "t": "1 tsp Msg",
+    "u": "tsp"
+   },
+   {
+    "n": "Onion",
+    "q": null,
+    "q2": null,
+    "t": "Onion",
+    "u": ""
+   },
+   {
+    "n": "Green Onion",
+    "q": null,
+    "q2": null,
+    "t": "Green Onion",
+    "u": ""
+   }
+  ],
+  "steps": [
+   "1. Add pork front leg meat, 550ml water, anchovy sauce and simmer for 10 minutes",
+   "2. Add kimchi, soy sauce, red pepper powder, minced garlic, Msg 1/5 and boil for another 10 minutes",
+   "3. Add onions, green onions, tofu"
+  ],
+  "notes": "",
+  "source": "https://www.youtube.com/shorts/iZyofxQlJ2k",
+  "photo_files": [
+   "023f4367af80bca01b2034cf1dfe1b6f.jpg"
+  ],
+  "created_at": "2026-12-18T00:15:31.532000+00:00"
+ }
+]
