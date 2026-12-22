@@ -17,7 +17,8 @@ Setup takes about 30 minutes. You don't need to install anything.
 | `supabase/schema.sql` | Creates the database tables, access rules and photo storage (step 2) |
 | `supabase/functions/import-recipe/index.ts` | The "fill in from a link" feature (step 4) |
 | `migrate.html` + `migrate/` | One-time import of your 3 recipes from the Claude version (step 8) |
-| `icon*.png`, `icon.svg`, `manifest.webmanifest` | App icon for "Add to Home Screen" |
+| `logo/` | Logo files: full logo for light and dark backgrounds, the mark alone, and the app icons (SVG and PNG) |
+| `manifest.webmanifest` | Settings for "Add to Home Screen" |
 
 ---
 
