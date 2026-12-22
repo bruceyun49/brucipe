@@ -183,3 +183,4 @@ nav a.login{width:auto;border-radius:999px;padding:0 14px;background:var(--ink);
 .vis{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){.spot{grid-template-columns:minmax(0,1fr)}.spot>.ph{min-height:0;aspect-ratio:4/3}}
 @media(max-width:500px){.stat b{font-size:16px}.stat{padding:10px}}
+.foot{border-top:1px solid var(--line);padding-block:20px;margin-top:24px;font-size:14px;color:var(--soft)}.foot .wrap{display:flex;gap:18px;flex-wrap:wrap}.foot a{color:var(--soft)}

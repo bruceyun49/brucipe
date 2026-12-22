@@ -67,7 +67,7 @@ const API = window.BRUCIPE_API || (configured && window.supabase ? makeApi() : n
 
 /* ================= language ================= */
 const T = {
-en: { home:'Home', recipes:'Recipes', cats:'Categories', grocery:'Grocery', add:'+ Add', langBtn:'한국어', login:'Log in',
+en: { privacy:'Privacy', terms:'Terms', home:'Home', recipes:'Recipes', cats:'Categories', grocery:'Grocery', add:'+ Add', langBtn:'한국어', login:'Log in',
 heroTitle:'What are we cooking today?', heroSub:n=>`${n} recipe${n>1?'s':''} from ${''}cooks like you. Search by name or by what's in the fridge.`, heroEmpty:'A shared recipe book. Add your first recipe — type it in, or paste a link and let it fill itself out.',
 searchPh:'Search recipes or ingredients…', addNew:'+ Add new recipe', makeList:'Make grocery list',
 spotlight:'Spotlight', spotPinned:'Featured', byCook:n=>`by ${n}`, cookRecipes:n=>`${n} recipe${n>1?'s':''}`, seeCook:n=>`See all of ${n}'s recipes →`, moreFrom:n=>`More from ${n}`,
@@ -109,7 +109,7 @@ authErr:m=>m||'Something went wrong. Try again.', newPw:'Choose a new password',
 gateTitle:'Log in to use this', gateGro:'Log in to make grocery lists and keep your shopping history.', gateAdd:'Log in to add your own recipes.', gateSave:'Log in to save recipes you like.',
 account:'Your account', profilePhoto:'Profile photo', needSchema:'Profile photos need a database update: run supabase/schema.sql again in the Supabase SQL Editor.', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
 cookPage:'Cook', noCookRecipes:'No public recipes yet.', notConfigured:'Brucipe isn’t connected to its database yet. Fill in config.js — see the README.' },
-ko: { home:'홈', recipes:'레시피', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
+ko: { privacy:'개인정보 처리방침', terms:'이용약관', home:'홈', recipes:'레시피', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
 heroTitle:'오늘은 뭘 만들까요?', heroSub:n=>`레시피 ${n}개가 모여 있어요. 요리 이름이나 냉장고 속 재료로 찾아보세요.`, heroEmpty:'함께 만드는 레시피북이에요. 첫 레시피를 직접 쓰거나, 링크를 붙여넣어 자동으로 채워보세요.',
 searchPh:'레시피나 재료 검색…', addNew:'+ 새 레시피 추가', makeList:'장보기 목록 만들기',
 spotlight:'오늘의 스포트라이트', spotPinned:'추천', byCook:n=>`${n}님의 레시피`, cookRecipes:n=>`레시피 ${n}개`, seeCook:n=>`${n}님의 레시피 모두 보기 →`, moreFrom:n=>`${n}님의 다른 레시피`,
@@ -493,7 +493,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';
 let lastView='';
 function renderNav(){
  document.documentElement.lang=LANG;
- document.querySelectorAll('nav [data-k]').forEach(a=>a.textContent=t(a.dataset.k));$('#lang').textContent=t('langBtn');
+ document.querySelectorAll('nav [data-k], footer [data-k]').forEach(a=>a.textContent=t(a.dataset.k));$('#lang').textContent=t('langBtn');
  $('#acct').innerHTML=S.user?`<a class="acct av" href="#me" style="background:${avColor(S.user.id)};color:#fff" aria-label="${t('account')}">${avInner(S.user.id)}</a>`:`<a class="acct login" href="#login">${t('login')}</a>`;
  const[v]=route();document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='recipe'||v==='cook'?'recipes':v==='edit'?'add':v==='history'?'grocery':v)));}
 function render(keepScroll){
