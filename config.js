@@ -2,5 +2,5 @@
 // The "anon public" key is meant to be public — your data is protected by the access rules in schema.sql.
 window.BRUCIPE_CONFIG = {
   url: "https://YOUR-PROJECT.supabase.co",
-  anonKey: "YOUR-ANON-PUBLIC-KEY",
+  anonKey: "sb_publishable_c3Qcs7KNJUSIZk14vYd9yw_9xe1HfQi",
 };
