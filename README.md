@@ -84,7 +84,38 @@ Supabase's built-in email only delivers to members of your own Supabase team, an
    - This copies Turkish Pasta, Tuna Mayo Udon and Kimchi Jjigae, with their photos, into your account.
    - It skips any recipe that's already there, so running it twice is safe.
 
-## 9. Use it like an app
+## 9. Turn on "Continue with Google" (optional, about 15 minutes)
+The website already has the Google button. These steps connect it.
+
+**A. In Supabase, copy the callback address**
+1. Go to **Authentication → Sign In / Providers → Google** (don't save anything yet).
+2. Copy the **Callback URL**. It looks like `https://YOUR-PROJECT.supabase.co/auth/v1/callback`.
+
+**B. In Google Cloud, create the login keys**
+1. Go to **console.cloud.google.com** and sign in with your Google account.
+2. At the top, open the project picker, click **New project**, name it `Brucipe` and click **Create**. Make sure it's selected.
+3. Open the menu (☰), then **APIs & Services → OAuth consent screen**. On newer screens this is called **Google Auth Platform**. Click **Get started** and fill in:
+   - App name: `Brucipe`
+   - Support email: your email
+   - Audience: **External**
+   - Contact email: your email
+   - Then agree and click **Create**.
+4. Go to **Clients → Create client**:
+   - Application type: **Web application**, name `Brucipe web`.
+   - **Authorized JavaScript origins:** add your website, e.g. `https://brucipe.netlify.app`.
+   - **Authorized redirect URIs:** paste the Supabase **Callback URL** from step A.
+   - Click **Create** and copy the **Client ID** and **Client secret**.
+5. Go to **Audience** and click **Publish app**. While the app is in "Testing", only people you list as test users can sign in. Brucipe only asks for name and email, so Google doesn't need to review it. Skip uploading a logo, since a logo does trigger a review.
+
+**C. Back in Supabase, switch it on**
+1. In **Authentication → Sign In / Providers → Google**, turn on **Enable Sign in with Google**.
+2. Paste the **Client ID** and **Client secret** and click **Save**.
+
+Now **Continue with Google** works on both the Log in and Sign up screens. People who join with Google get their Google name as their Brucipe name, and they can change it on the account page.
+
+If you set up the database before this update, run `supabase/schema.sql` again in the SQL Editor. It's safe to re-run, and it's what makes Google names appear correctly.
+
+## 10. Use it like an app
 On your phone, open the website and add it to your home screen:
 - **iPhone:** in Safari, tap **Share → Add to Home Screen**.
 - **Android:** in Chrome, tap **⋮ → Add to Home screen**.
@@ -114,6 +145,5 @@ It opens full screen with the Brucipe icon.
 - On the free plan, Supabase pauses a project after a week with no visits. Click **Restore** in the dashboard to wake it.
 
 **Ideas for later**
-- Google sign-in, enabled under **Authentication → Providers → Google**. This needs a free Google Cloud setup.
 - Korean/English recipe translation, using an AI service with your own API key.
 - Likes and comments on recipes.

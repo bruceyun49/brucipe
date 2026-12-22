@@ -16,6 +16,7 @@ function makeApi() {
       return { needsConfirm: !r.session };
     },
     async signIn(email, password) { must(await sb.auth.signInWithPassword({ email, password })); },
+    async signInGoogle() { must(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } })); },
     async signOut() { await sb.auth.signOut(); },
     async resetPassword(email) { must(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); },
     async updatePassword(password) { must(await sb.auth.updateUser({ password })); },
@@ -97,7 +98,7 @@ nItems:n=>`${n} item${n>1?'s':''}`, timesBought:n=>n>1?`Bought ${n} times`:'Boug
 catTitle:'Categories', catSub:'Pick a type or a category to see its recipes.', noType:'No type yet', noneYet:'No recipes yet',
 errLoad:'Could not load recipes. Check your connection and refresh.', errGro:'Could not save the grocery list.', errDel:'Could not delete.',
 loginTitle:'Welcome to Brucipe', signupTitle:'Create your account', email:'Email', password:'Password', pwHint:'At least 6 characters', name:'Your name', namePh:'Shown on your recipes',
-doLogin:'Log in', doSignup:'Sign up', toSignup:'New here? Create an account', toLogin:'Already have an account? Log in', forgot:'Forgot password?', sendReset:'Email me a reset link',
+doLogin:'Log in', doSignup:'Sign up', google:'Continue with Google', orEmail:'or use email', toSignup:'New here? Create an account', toLogin:'Already have an account? Log in', forgot:'Forgot password?', sendReset:'Email me a reset link',
 resetSent:'Check your email for a link to reset your password.', confirmSent:'Almost done — check your email and tap the link to confirm your account, then log in.',
 authErr:m=>m||'Something went wrong. Try again.', newPw:'Choose a new password', setPw:'Save new password', pwSaved:'Password updated.',
 gateTitle:'Log in to use this', gateGro:'Log in to make grocery lists and keep your shopping history.', gateAdd:'Log in to add your own recipes.', gateSave:'Log in to save recipes you like.',
@@ -139,7 +140,7 @@ nItems:n=>`${n}개 항목`, timesBought:n=>`${n}번 구매`, lastBought:d=>`최�
 catTitle:'카테고리', catSub:'종류나 카테고리를 고르면 레시피를 볼 수 있어요.', noType:'종류 없음', noneYet:'아직 레시피 없음',
 errLoad:'레시피를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해주세요.', errGro:'장보기 목록을 저장하지 못했어요.', errDel:'삭제하지 못했어요.',
 loginTitle:'Brucipe에 오신 걸 환영해요', signupTitle:'계정 만들기', email:'이메일', password:'비밀번호', pwHint:'6자 이상', name:'이름', namePh:'레시피에 표시돼요',
-doLogin:'로그인', doSignup:'가입하기', toSignup:'처음이세요? 계정 만들기', toLogin:'이미 계정이 있나요? 로그인', forgot:'비밀번호를 잊으셨나요?', sendReset:'재설정 링크 받기',
+doLogin:'로그인', doSignup:'가입하기', google:'Google로 계속하기', orEmail:'또는 이메일로', toSignup:'처음이세요? 계정 만들기', toLogin:'이미 계정이 있나요? 로그인', forgot:'비밀번호를 잊으셨나요?', sendReset:'재설정 링크 받기',
 resetSent:'이메일로 비밀번호 재설정 링크를 보냈어요.', confirmSent:'거의 다 됐어요! 이메일의 확인 링크를 누른 뒤 로그인하세요.',
 authErr:m=>m||'문제가 생겼어요. 다시 시도해주세요.', newPw:'새 비밀번호 정하기', setPw:'새 비밀번호 저장', pwSaved:'비밀번호를 바꿨어요.',
 gateTitle:'로그인이 필요해요', gateGro:'로그인하면 장보기 목록을 만들고 구매 기록을 남길 수 있어요.', gateAdd:'로그인하면 나만의 레시피를 추가할 수 있어요.', gateSave:'로그인하면 마음에 드는 레시피를 저장할 수 있어요.',
@@ -455,6 +456,8 @@ function vLogin(){
  if(m==='forgot')return`<section class="b g"><form class="auth" id="ff"><h1>${t('forgot')}</h1>${msg}${err}<div><label for="a-em">${t('email')}</label><input id="a-em" type="email" required autocomplete="email"></div><button class="btn red">${t('sendReset')}</button><button type="button" class="linkb" data-auth="login" style="font-size:15px">${t('toLogin')}</button></form></section>`;
  const up=m==='signup';
  return`<section class="b g"><form class="auth" id="af"><h1>${up?t('signupTitle'):t('loginTitle')}</h1>${msg}${err}
+ <button type="button" class="btn ghost" id="google" style="background:var(--field);border-color:var(--line);gap:10px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${t('google')}</button>
+ <div class="note" style="display:flex;align-items:center;gap:10px"><span style="flex:1;height:1px;background:var(--line)"></span>${t('orEmail')}<span style="flex:1;height:1px;background:var(--line)"></span></div>
  ${up?`<div><label for="a-name">${t('name')}</label><input id="a-name" required maxlength="40" autocomplete="nickname" placeholder="${t('namePh')}"></div>`:''}
  <div><label for="a-em">${t('email')}</label><input id="a-em" type="email" required autocomplete="email"></div>
  <div><label for="a-pw">${t('password')}</label><input id="a-pw" type="password" required minlength="6" autocomplete="${up?'new-password':'current-password'}">${up?`<p class="hint">${t('pwHint')}</p>`:''}</div>
@@ -615,6 +618,7 @@ app.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.so!=null){pickSug(+b.dataset.so);return}
  if(b.dataset.auth){S.authMode=b.dataset.auth;S.authMsg='';S.authErr='';const[v]=route();if(v!=='login'){S.after=location.hash;location.hash='login'}else render(true);return}
+ if(b.id==='google'){b.disabled=true;S.authErr='';try{try{sessionStorage.setItem('brucipe-after',S.after||'')}catch(x){}await API.signInGoogle()}catch(err){b.disabled=false;S.authErr=t('authErr',err&&err.message);render(true)}return}
  if(b.id==='shuf'){S.shuffle++;render(true)}
  if(b.dataset.scope){S.scope=b.dataset.scope;render(true)}
  if(b.dataset.chip){S.cat=b.dataset.chip;render(true)}
@@ -645,7 +649,9 @@ app.addEventListener('click',async e=>{
 /* ================= boot ================= */
 render();
 if(API)(async()=>{
+ try{const a=sessionStorage.getItem('brucipe-after');if(a){S.after=a;sessionStorage.removeItem('brucipe-after')}}catch(x){}
  S.user=await API.session();
+ if(S.user&&S.after){const to=S.after;S.after='';location.hash=to.replace(/^#/,'')||'home'}
  if(/type=recovery/.test(location.hash)){S.authMode='reset';location.hash='login'}
  API.onAuth(async(ev,user)=>{
   if(ev==='PASSWORD_RECOVERY'){S.user=user;S.authMode='reset';location.hash='login';render(true);return}
