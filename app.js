@@ -372,20 +372,20 @@ function vForm(id){
  <div class="import"><h3 style="margin-bottom:10px">${t('fillTitle')}</h3>
   <div class="r"><input id="imurl" type="url" placeholder="${t('urlPh')}" value="${esc(d.source)}"><button type="button" class="btn" id="imgo">${t('fillIn')}</button></div>
   <p class="hint">${t('fillHint')}</p>
-  <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">${t('pasteOr')}</summary><textarea id="imtxt" style="margin-top:8px;min-height:120px" placeholder="${t('pastePh')}"></textarea><button type="button" class="btn sm" id="imtgo" style="margin-top:8px">${t('fillText')}</button></details>
+  <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">${t('pasteOr')}</summary><textarea id="imtxt" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" style="margin-top:8px;min-height:120px" placeholder="${t('pastePh')}"></textarea><button type="button" class="btn sm" id="imtgo" style="margin-top:8px">${t('fillText')}</button></details>
   <p id="imst" class="msg" hidden style="margin-top:10px"></p></div>
- <div><label for="f-title">${t('title')}</label><input id="f-title" required maxlength="120" value="${esc(d.title)}" placeholder="${t('titlePh')}"></div>
+ <div><label for="f-title">${t('title')}</label><input id="f-title" type="text" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" required maxlength="120" value="${esc(d.title)}" placeholder="${t('titlePh')}"></div>
  <div><label>${t('refLinks')}</label><div class="reflinks">${d.links.map((u,i)=>`<div class="refrow"><input class="reflink" id="ref-${i}" type="url" inputmode="url" maxlength="500" placeholder="${t('refPh')}" aria-label="${t('refLinks')} ${i+1}" value="${esc(u)}"><button type="button" class="btn sm ghost" data-rmlink="${i}" aria-label="${t('removeLink')}">×</button></div>`).join('')}</div>
  <button type="button" class="btn sm ghost" id="addlink" style="margin-top:8px">${t('addLink')}</button><p class="hint">${t('refHint')}</p></div>
  <div><label>${t('typeL')}</label><div class="chips" style="flex-wrap:wrap">${TYPES.map(x=>`<button type="button" class="chip ${d.type===x?'on':''}" data-ty="${esc(x)}">${esc(typeName(x))}</button>`).join('')}</div></div>
- <div class="f2"><div><label for="f-cat">${t('catL2')}</label><input id="f-cat" list="catl" maxlength="40" value="${esc(d.category)}" placeholder="${t('catPh')}"><datalist id="catl">${catOpts}</datalist></div>
+ <div class="f2"><div><label for="f-cat">${t('catL2')}</label><input id="f-cat" type="text" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" list="catl" maxlength="40" value="${esc(d.category)}" placeholder="${t('catPh')}"><datalist id="catl">${catOpts}</datalist></div>
  <div><label for="f-time">${t('totalTime')}</label><input id="f-time" type="number" min="0" inputmode="numeric" value="${esc(d.time)}" placeholder="30"></div>
  <div><label for="f-serv">${t('servings')}</label><input id="f-serv" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(d.servings)}" placeholder="2"></div></div>
  <div><label>${t('cookLevel')}</label><div class="lvpick" id="lvp">${[1,2,3].map(n=>`<button type="button" data-l="${n}" class="${d.level==n?'on':''}">${lvl(n)}</button>`).join('')}</div></div>
  <div><label>${t('photos')}</label><div class="thumbs" id="thumbs">${d.photos.map((p,i)=>`<div class="thumb"><img src="${esc(pURL(p))}" alt=""><button type="button" data-rm="${i}" aria-label="${t('removePhoto')}">×</button></div>`).join('')}<label class="drop" for="f-ph" style="margin:0">${t('addPhoto')}</label></div><input id="f-ph" type="file" accept="image/*" multiple hidden><p class="hint" id="phst">${t('photoHint')}</p></div>
- <div><label for="f-ing">${t('ingLabel')}</label><textarea id="f-ing" placeholder="${esc(t('ingPh'))}">${esc(d.ing)}</textarea><p class="hint">${t('ingHint')}</p></div>
- <div><label for="f-steps">${t('stepsLabel')}</label><textarea id="f-steps" style="min-height:180px" placeholder="${esc(t('stepsPh'))}">${esc(d.steps)}</textarea></div>
- <div><label for="f-notes">${t('notes')}</label><textarea id="f-notes" style="min-height:80px" maxlength="4000" placeholder="${t('notesPh')}">${esc(d.notes)}</textarea></div>
+ <div><label for="f-ing">${t('ingLabel')}</label><textarea id="f-ing" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="${esc(t('ingPh'))}">${esc(d.ing)}</textarea><p class="hint">${t('ingHint')}</p></div>
+ <div><label for="f-steps">${t('stepsLabel')}</label><textarea id="f-steps" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" style="min-height:180px" placeholder="${esc(t('stepsPh'))}">${esc(d.steps)}</textarea></div>
+ <div><label for="f-notes">${t('notes')}</label><textarea id="f-notes" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" style="min-height:80px" maxlength="4000" placeholder="${t('notesPh')}">${esc(d.notes)}</textarea></div>
  <div><label>${t('visL')}</label><div class="vis"><button type="button" class="chip ${d.pub?'on':''}" data-pub="1">🌐 ${t('visPublic')}</button><button type="button" class="chip ${d.pub?'':'on'}" data-pub="0">🔒 ${t('visPrivate')}</button></div></div>
  <p id="fst" class="msg err" hidden></p>
  <div class="acts"><button class="btn red" type="submit" id="save">${r?t('saveChanges'):t('saveRecipe')}</button><a class="btn ghost" href="${r?'#r-'+esc(r.id):'#home'}" id="cancel">${t('cancel')}</a></div>
@@ -495,8 +495,8 @@ function vMe(){
  <div><label>${t('profilePhoto')}</label><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="width:88px;height:88px;display:block">${av(S.user.id,'xl')}</span>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn sm red" for="m-ph" style="margin:0;cursor:pointer">${avSrc(S.user.id)?t('changePhoto'):t('addProfilePhoto')}</label>${avSrc(S.user.id)?`<button type="button" class="btn sm ghost" id="avrm">${t('removePhoto2')}</button>`:''}</div></div>
  <input id="m-ph" type="file" accept="image/*" hidden><p class="hint" id="avst">${t('photoHintP')}</p></div>
- <div><label for="m-name">${t('yourName')}</label><input id="m-name" required maxlength="40" value="${esc(p.display_name||'')}"></div>
- <div><label for="m-bio">${t('bio')}</label><textarea id="m-bio" maxlength="200" style="min-height:80px" placeholder="${t('bioPh')}">${esc(p.bio||'')}</textarea></div>
+ <div><label for="m-name">${t('yourName')}</label><input id="m-name" type="text" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" required maxlength="40" value="${esc(p.display_name||'')}"></div>
+ <div><label for="m-bio">${t('bio')}</label><textarea id="m-bio" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" maxlength="200" style="min-height:80px" placeholder="${t('bioPh')}">${esc(p.bio||'')}</textarea></div>
  <div class="acts"><button class="btn red">${t('saveProfile')}</button><button type="button" class="btn ghost" id="mecancel">${t('cancel')}</button></div></form></section>`}
 
 /* ================= render & routing ================= */
