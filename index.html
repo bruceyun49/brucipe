@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brucipe</title>
-<meta name="description" content="Brucipe — a shared recipe book. Save your recipes, discover other cooks' dishes, and turn any meal into a grocery list.">
+<title>Two Bowls</title>
+<meta name="description" content="Two Bowls — our shared recipe book. Save recipes, cook together, and turn any meal into a grocery list.">
 <meta name="theme-color" content="#731328">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Brucipe">
-<link rel="icon" href="logo/brucipe-app-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo/brucipe-app-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Two Bowls">
+<link rel="icon" href="logo/twobowls-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/twobowls-app-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;display=swap">
@@ -18,9 +18,9 @@
 <body>
 <nav class="g"><div class="wrap">
 <button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="navmenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="logo" href="#home" aria-label="Brucipe home"><svg width="38" height="38" viewBox="0 0 120 120" aria-hidden="true"><path d="M33 12L37 92" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M44 10L43 92" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M38 60h62a31 30 0 0 1-62 0z" fill="var(--tom)"/><rect x="34" y="55" width="70" height="9" rx="4.5" fill="var(--ink)"/><path d="M62 46c0-6 6-7 6-13M78 46c0-6 6-7 6-13" stroke="var(--herb)" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>brucipe</span></a>
+<a class="logo" href="#home" aria-label="Two Bowls home"><svg width="38" height="38" viewBox="0 0 120 120" aria-hidden="true"><path d="M33 12L37 92" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M44 10L43 92" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M38 54h52a26 25 0 0 1-52 0z" fill="var(--tom)"/><rect x="34" y="49" width="60" height="9" rx="4.5" fill="var(--ink)"/><path d="M70 75h40a20 18 0 0 1-40 0z" fill="var(--warm)"/><rect x="67" y="71" width="46" height="8" rx="4" fill="var(--ink)"/><path d="M56 38c0-6 6-7 6-13M71 38c0-6 6-7 6-13" stroke="var(--herb)" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>two bowls</span></a>
 <div class="tabs" id="navmenu">
-<div class="drawhead"><span class="drawtitle">brucipe</span><button type="button" class="menubtn" id="menuclose" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="drawhead"><span class="drawtitle">two bowls</span><button type="button" class="menubtn" id="menuclose" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <a href="#home" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-k="home">Home</span></a>
 <a href="#recipes" data-v="recipes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span data-k="recipes">Recipes</span></a>
 <a href="#categories" data-v="categories"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span data-k="cats">Categories</span></a>
@@ -32,8 +32,8 @@
 <a class="t add" href="#add" data-v="add" data-k="add">+ Add</a>
 <span id="acct"></span>
 </div></nav>
-<main id="app"><div class="g"><div class="wrap empty"><h3>Opening Brucipe…</h3></div></div></main>
-<footer class="foot g"><div class="wrap"><span>© 2026 brucipe</span><a href="privacy.html" data-k="privacy">Privacy</a><a href="terms.html" data-k="terms">Terms</a><button type="button" class="linkb" data-lang="toggle" style="color:var(--soft)">한국어</button></div></footer>
+<main id="app"><div class="g"><div class="wrap empty"><h3>Opening Two Bowls…</h3></div></div></main>
+<footer class="foot g"><div class="wrap"><span>© 2026 Two Bowls</span><a href="privacy.html" data-k="privacy">Privacy</a><a href="terms.html" data-k="terms">Terms</a><button type="button" class="linkb" data-lang="toggle" style="color:var(--soft)">한국어</button></div></footer>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="app.js"></script>

@@ -1,4 +1,4 @@
-/* Brucipe — shared recipe book on Supabase */
+/* Two Bowls — shared recipe book on Supabase */
 {
 /* ================= data layer ================= */
 const CFG = window.BRUCIPE_CONFIG || {};
@@ -90,7 +90,7 @@ ingHint:'Write the amount and unit with each ingredient — “1 1/2 cups flour�
 stepsLabel:'Recipe steps — one per line', stepsPh:'Heat oil in a pan over medium heat.\nAdd kimchi and cook 3 minutes.', notes:'Notes', notesPh:'Tips, substitutions, where it came from…',
 saveChanges:'Save changes', saveRecipe:'Save recipe', cancel:'Cancel', errTitle:'Give your recipe a title.', errSave:m=>'Could not save — '+(m||'try again.'),
 needUrl:'Paste a full link starting with https://', needText:'Paste the recipe text first.', looking:'Reading the recipe page…', reading:'Reading the recipe…',
-filled:'Filled in — check everything below, then save.', imp:{no_recipe:"That page doesn't include recipe data Brucipe can read. Paste the recipe text instead.", fetch_failed:"Couldn't open that page. Check the link, or paste the recipe text instead.", bad_url:'That link doesn’t look right.', login:'Please log in again.', failed:"That didn't work. Try again, or paste the recipe text instead."},
+filled:'Filled in — check everything below, then save.', imp:{no_recipe:"That page doesn't include recipe data Two Bowls can read. Paste the recipe text instead.", fetch_failed:"Couldn't open that page. Check the link, or paste the recipe text instead.", bad_url:'That link doesn’t look right.', login:'Please log in again.', failed:"That didn't work. Try again, or paste the recipe text instead."},
 textFail:"Couldn't find ingredients in that text. Make sure it has an “Ingredients” section.",
 groTitle2:'Grocery', groSub:"Pick the dishes you're making — their ingredients are added up into one list.", making:'What are you making?', dishSearch:'Search dishes, or type an item to add…',
 noDish:x=>`No dish called “${x}”.`, addAsItem:x=>`+ Add “${x}” to the list`, addFirstRecipes:'Add some recipes first.', addRecipe:'+ Add recipe', recommended:'Recommended — tap to add to your list', onYourList:'On your list',
@@ -102,13 +102,13 @@ histLink:'Purchase history', backGro:'← Grocery list', histTitle:'Purchase his
 nItems:n=>`${n} item${n>1?'s':''}`, timesBought:n=>n>1?`Bought ${n} times`:'Bought once', lastBought:d=>`last ${d}`, total:'Total', sFreq:'Most bought', sRecent:'Most recent', delTripQ:'Delete this shopping trip?', noMatch:'Nothing matches.',
 catTitle:'Categories', catSub:'Pick a type or a category to see its recipes.', noType:'No type yet', noneYet:'No recipes yet',
 errLoad:'Could not load recipes. Check your connection and refresh.', errGro:'Could not save the grocery list.', errDel:'Could not delete.',
-loginTitle:'Welcome to Brucipe', signupTitle:'Create your account', email:'Email', password:'Password', pwHint:'At least 6 characters', name:'Your name', namePh:'Shown on your recipes',
+loginTitle:'Welcome to Two Bowls', signupTitle:'Create your account', email:'Email', password:'Password', pwHint:'At least 6 characters', name:'Your name', namePh:'Shown on your recipes',
 doLogin:'Log in', doSignup:'Sign up', google:'Continue with Google', orEmail:'or use email', toSignup:'New here? Create an account', toLogin:'Already have an account? Log in', forgot:'Forgot password?', sendReset:'Email me a reset link',
 resetSent:'Check your email for a link to reset your password.', confirmSent:'Almost done — check your email and tap the link to confirm your account, then log in.',
 authErr:m=>m||'Something went wrong. Try again.', newPw:'Choose a new password', setPw:'Save new password', pwSaved:'Password updated.',
 gateTitle:'Log in to use this', gateGro:'Log in to make grocery lists and keep your shopping history.', gateAdd:'Log in to add your own recipes.', gateSave:'Log in to save recipes you like.',
 account:'Your account', menu:'Menu', closeMenu:'Close menu', editProfile:'Edit profile', language:'Language', refLinks:'Reference links', refPh:'https://…', addLink:'+ Add link', removeLink:'Remove link', refHint:'Websites or videos this recipe comes from, or that help with it.', linksSchema:'Saved — but reference links need a database update: run supabase/schema.sql again in Supabase.', noBio:'No bio yet.', profilePhoto:'Profile photo', needSchema:'Profile photos need a database update: run supabase/schema.sql again in the Supabase SQL Editor.', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
-cookPage:'Cook', noCookRecipes:'No public recipes yet.', notConfigured:'Brucipe isn’t connected to its database yet. Fill in config.js — see the README.' },
+cookPage:'Cook', noCookRecipes:'No public recipes yet.', notConfigured:'Two Bowls isn’t connected to its database yet. Fill in config.js — see the README.' },
 ko: { privacy:'개인정보 처리방침', terms:'이용약관', home:'홈', recipes:'레시피', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
 heroTitle:'오늘은 뭘 만들까요?', heroSub:n=>`레시피 ${n}개가 모여 있어요. 요리 이름이나 냉장고 속 재료로 찾아보세요.`, heroEmpty:'함께 만드는 레시피북이에요. 첫 레시피를 직접 쓰거나, 링크를 붙여넣어 자동으로 채워보세요.',
 searchPh:'레시피나 재료 검색…', addNew:'+ 새 레시피 추가', makeList:'장보기 목록 만들기',
@@ -144,13 +144,13 @@ histLink:'구매 기록', backGro:'← 장보기 목록', histTitle:'구매 기�
 nItems:n=>`${n}개 항목`, timesBought:n=>`${n}번 구매`, lastBought:d=>`최근 ${d}`, total:'합계', sFreq:'많이 산 순', sRecent:'최근 순', delTripQ:'이 장보기 기록을 삭제할까요?', noMatch:'찾는 항목이 없어요.',
 catTitle:'카테고리', catSub:'종류나 카테고리를 고르면 레시피를 볼 수 있어요.', noType:'종류 없음', noneYet:'아직 레시피 없음',
 errLoad:'레시피를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해주세요.', errGro:'장보기 목록을 저장하지 못했어요.', errDel:'삭제하지 못했어요.',
-loginTitle:'Brucipe에 오신 걸 환영해요', signupTitle:'계정 만들기', email:'이메일', password:'비밀번호', pwHint:'6자 이상', name:'이름', namePh:'레시피에 표시돼요',
+loginTitle:'Two Bowls에 오신 걸 환영해요', signupTitle:'계정 만들기', email:'이메일', password:'비밀번호', pwHint:'6자 이상', name:'이름', namePh:'레시피에 표시돼요',
 doLogin:'로그인', doSignup:'가입하기', google:'Google로 계속하기', orEmail:'또는 이메일로', toSignup:'처음이세요? 계정 만들기', toLogin:'이미 계정이 있나요? 로그인', forgot:'비밀번호를 잊으셨나요?', sendReset:'재설정 링크 받기',
 resetSent:'이메일로 비밀번호 재설정 링크를 보냈어요.', confirmSent:'거의 다 됐어요! 이메일의 확인 링크를 누른 뒤 로그인하세요.',
 authErr:m=>m||'문제가 생겼어요. 다시 시도해주세요.', newPw:'새 비밀번호 정하기', setPw:'새 비밀번호 저장', pwSaved:'비밀번호를 바꿨어요.',
 gateTitle:'로그인이 필요해요', gateGro:'로그인하면 장보기 목록을 만들고 구매 기록을 남길 수 있어요.', gateAdd:'로그인하면 나만의 레시피를 추가할 수 있어요.', gateSave:'로그인하면 마음에 드는 레시피를 저장할 수 있어요.',
 account:'내 계정', menu:'메뉴', closeMenu:'메뉴 닫기', editProfile:'프로필 수정', language:'언어', refLinks:'참고 링크', refPh:'https://…', addLink:'+ 링크 추가', removeLink:'링크 삭제', refHint:'레시피 출처나 참고할 만한 웹사이트·영상 링크', linksSchema:'저장했지만 참고 링크를 쓰려면 데이터베이스 업데이트가 필요해요: Supabase에서 supabase/schema.sql을 다시 실행해주세요.', noBio:'아직 소개가 없어요.', profilePhoto:'프로필 사진', needSchema:'프로필 사진을 쓰려면 데이터베이스 업데이트가 필요해요: Supabase SQL Editor에서 supabase/schema.sql을 다시 실행해주세요.', changePhoto:'사진 바꾸기', addProfilePhoto:'사진 추가', removePhoto2:'삭제', photoUploading:'업로드 중…', photoHintP:'정사각형 사진이 가장 잘 어울려요. 내 레시피와 요리사 페이지에 표시돼요.', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
-cookPage:'요리사', noCookRecipes:'아직 공개 레시피가 없어요.', notConfigured:'Brucipe가 아직 데이터베이스에 연결되지 않았어요. config.js를 채워주세요 (README 참고).' } };
+cookPage:'요리사', noCookRecipes:'아직 공개 레시피가 없어요.', notConfigured:'Two Bowls가 아직 데이터베이스에 연결되지 않았어요. config.js를 채워주세요 (README 참고).' } };
 let LANG = 'en'; try { const l = localStorage.getItem('brucipe-lang'); if (l === 'ko' || l === 'en') LANG = l; else if ((navigator.language || '').startsWith('ko')) LANG = 'ko'; } catch (e) {}
 const t = (k, ...a) => { const v = T[LANG][k] ?? T.en[k]; return typeof v === 'function' ? v(...a) : v; };
 

@@ -1,6 +1,6 @@
-# Brucipe — setup guide
+# Two Bowls — setup guide
 
-Brucipe is a shared recipe book. Anyone can browse public recipes. With an account, people can add their own recipes (public or private), save other cooks' recipes, build grocery lists and keep a purchase history.
+Two Bowls is a shared recipe book. Anyone can browse public recipes. With an account, people can add their own recipes (public or private), save other cooks' recipes, build grocery lists and keep a purchase history.
 
 It runs on two free services:
 - **Supabase** handles logins, the database and photo storage.
@@ -57,7 +57,7 @@ This works with most recipe sites, such as AllRecipes, NYT Cooking, Simply Recip
 1. Go to **app.netlify.com/drop** and create a free account.
 2. Drag this whole `brucipe` folder onto the page.
 3. You'll get an address like `https://brucipe-1234.netlify.app`.
-4. To get a nicer address: **Site configuration → Change site name**, for example `brucipe` gives `brucipe.netlify.app`.
+4. To get a nicer address: **Site configuration → Change site name**, for example `brucipe` gives `twobowls.netlify.app`.
 
 To update the site later, open your site in Netlify, go to **Deploys** and drag the folder in again.
 
@@ -94,25 +94,25 @@ The website already has the Google button. These steps connect it.
 
 **B. In Google Cloud, create the login keys**
 1. Go to **console.cloud.google.com** and sign in with your Google account.
-2. At the top, open the project picker, click **New project**, name it `Brucipe` and click **Create**. Make sure it's selected.
+2. At the top, open the project picker, click **New project**, name it `Two Bowls` and click **Create**. Make sure it's selected.
 3. Open the menu (☰), then **APIs & Services → OAuth consent screen**. On newer screens this is called **Google Auth Platform**. Click **Get started** and fill in:
-   - App name: `Brucipe`
+   - App name: `Two Bowls`
    - Support email: your email
    - Audience: **External**
    - Contact email: your email
    - Then agree and click **Create**.
 4. Go to **Clients → Create client**:
-   - Application type: **Web application**, name `Brucipe web`.
-   - **Authorized JavaScript origins:** add your website, e.g. `https://brucipe.netlify.app`.
+   - Application type: **Web application**, name `Two Bowls web`.
+   - **Authorized JavaScript origins:** add your website, e.g. `https://twobowls.netlify.app`.
    - **Authorized redirect URIs:** paste the Supabase **Callback URL** from step A.
    - Click **Create** and copy the **Client ID** and **Client secret**.
-5. Go to **Audience** and click **Publish app**. While the app is in "Testing", only people you list as test users can sign in. Brucipe only asks for name and email, so Google doesn't need to review it. Skip uploading a logo, since a logo does trigger a review.
+5. Go to **Audience** and click **Publish app**. While the app is in "Testing", only people you list as test users can sign in. Two Bowls only asks for name and email, so Google doesn't need to review it. Skip uploading a logo, since a logo does trigger a review.
 
 **C. Back in Supabase, switch it on**
 1. In **Authentication → Sign In / Providers → Google**, turn on **Enable Sign in with Google**.
 2. Paste the **Client ID** and **Client secret** and click **Save**.
 
-Now **Continue with Google** works on both the Log in and Sign up screens. People who join with Google get their Google name as their Brucipe name, and they can change it on the account page.
+Now **Continue with Google** works on both the Log in and Sign up screens. People who join with Google get their Google name as their Two Bowls name, and they can change it on the account page.
 
 If you set up the database before this update, run `supabase/schema.sql` again in the SQL Editor. It's safe to re-run, and it's what makes Google names appear correctly.
 
@@ -121,7 +121,7 @@ On your phone, open the website and add it to your home screen:
 - **iPhone:** in Safari, tap **Share → Add to Home Screen**.
 - **Android:** in Chrome, tap **⋮ → Add to Home screen**.
 
-It opens full screen with the Brucipe icon.
+It opens full screen with the Two Bowls icon.
 
 ---
 

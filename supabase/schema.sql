@@ -1,4 +1,4 @@
--- Brucipe database setup
+-- Two Bowls database setup
 -- Paste this whole file into Supabase → SQL Editor → New query, then press Run.
 -- Safe to run again: it only creates what is missing and refreshes the rules.
 

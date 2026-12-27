@@ -1,4 +1,4 @@
-// Brucipe — import a recipe from a web page link.
+// Two Bowls — import a recipe from a web page link.
 // Most recipe sites embed the recipe as structured data (schema.org "Recipe" JSON-LD).
 // This function fetches the page, reads that data, copies the main photo into the
 // signed-in person's photo folder, and returns the recipe fields to the app.
@@ -133,7 +133,7 @@ async function fetchLimited(url: URL, maxBytes: number, accept: string): Promise
     redirect: "follow",
     signal: AbortSignal.timeout(12000),
     headers: {
-      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 BrucipeImporter",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 TwoBowlsImporter",
       "Accept": accept,
       "Accept-Language": "en-US,en;q=0.9,ko;q=0.8",
     },

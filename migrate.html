@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brucipe — bring over my recipes</title>
+<title>Two Bowls — bring over my recipes</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <section class="b g"><div class="auth" style="max-width:560px">
 <h1>Bring over my recipes</h1>
-<p>This copies the recipes from your Claude version of Brucipe (with their photos) into your new account. Run it once, after you've signed up and logged in.</p>
+<p>This copies the recipes from your Claude version (Brucipe) (with their photos) into your new account. Run it once, after you've signed up and logged in.</p>
 <div id="out" class="msg">Checking…</div>
 <button class="btn red" id="go" hidden>Import my recipes</button>
-<a class="btn ghost" href="index.html">Open Brucipe</a>
+<a class="btn ghost" href="index.html">Open Two Bowls</a>
 </div></section>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -25,7 +25,7 @@ let user = null, recipes = [];
 (async () => {
   try {
     user = (await sb.auth.getSession()).data.session?.user;
-    if (!user) { say('Please log in to Brucipe first, then come back to this page.', 1); return; }
+    if (!user) { say('Please log in to Two Bowls first, then come back to this page.', 1); return; }
     recipes = await (await fetch('migrate/recipes.json')).json();
     const { data: mine } = await sb.from('recipes').select('title').eq('owner', user.id);
     const have = new Set((mine || []).map(r => r.title));
@@ -53,7 +53,7 @@ go.addEventListener('click', async () => {
       n++;
     } catch (e) { say(`Couldn't import ${r.title}: ${e.message || e}`, 1); go.disabled = false; return; }
   }
-  say(`Done — imported ${n} recipe${n > 1 ? 's' : ''}. You can open Brucipe now.`);
+  say(`Done — imported ${n} recipe${n > 1 ? 's' : ''}. You can open Two Bowls now.`);
   go.hidden = true;
 });
 }
