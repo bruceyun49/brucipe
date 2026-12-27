@@ -178,7 +178,7 @@ function fmtDate(iso,short){const[y,m,d]=String(iso).slice(0,10).split('-').map(
 function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 const selfName = () => { const u = S.user || {}, m = u.user_metadata || {}; return (m.display_name || m.full_name || m.name || (u.email || '').split('@')[0] || '').trim(); };
 const cookName = id => (S.profiles[id] && S.profiles[id].display_name) || (S.user && id === S.user.id && selfName()) || 'Cook';
-const avColor = id => `hsl(${hash(id)%360} 55% 45%)`;
+const avColor = id => `hsl(${330+hash(id)%55} 58% 34%)`;
 const avSrc = id => { const a = S.profiles[id] && S.profiles[id].avatar; return !a ? '' : /^https:\/\//.test(a) ? a : pURL(a); };
 const avInner = id => { const s = avSrc(id); return s ? `<img src="${esc(s)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : esc([...cookName(id)][0]||'?'); };
 const av = (id, cls='') => `<span class="av ${cls}" style="background:${avColor(id||'x')}" aria-hidden="true">${avInner(id)}</span>`;
