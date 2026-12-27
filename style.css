@@ -4,7 +4,7 @@
 --tom:light-dark(#731328,#FDEFD6);--on:light-dark(#FDEFD6,#731328);--tomtx:light-dark(#731328,#FEC40B);
 --warm:light-dark(#FEC40B,#FEC40B);--onwarm:light-dark(#5C1020,#5C1020);
 --card:light-dark(#FFF8EA,#38111A);--line:light-dark(#EDD7B3,#56202C);
---field:light-dark(#FFFCF5,#2D0D15);--herb:light-dark(#E9AE00,#FEC40B);--font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+--field:light-dark(#FFFCF5,#2D0D15);--navbg:light-dark(#FFFDF8,#160509);--herb:light-dark(#E9AE00,#FEC40B);--font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -24,8 +24,8 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.sm{min-height:36px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.5;cursor:default}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navbg);border-bottom:2px solid var(--line);box-shadow:0 6px 18px -10px rgba(80,10,25,.35)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navbg);z-index:6}
 nav .wrap{display:flex;align-items:center;gap:6px;min-height:60px;overflow-x:auto}
 nav .logo{font-family:'Baloo 2',var(--font);font-weight:800;letter-spacing:0;font-size:26px;line-height:1;margin-right:auto;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
 nav .tabs{display:flex;gap:2px}
@@ -211,3 +211,8 @@ a{color:var(--tomtx)}
 nav .logo{flex:none}
 @media(max-width:600px){nav .logo{font-size:23px}nav .logo svg{width:32px;height:32px}nav a.add{display:none}}
 .hero .btn.red{background:var(--warm);color:var(--onwarm)}
+nav .tabs{background:transparent}
+@media(max-width:900px){nav .tabs{background:var(--navbg);border-top:2px solid var(--line);box-shadow:0 -6px 18px -10px rgba(80,10,25,.35)}}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:600}
+.reflinks{display:grid;gap:8px}.refrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.refs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:14px}.refs .note{width:100%;font-weight:600}.refs a{overflow-wrap:anywhere}

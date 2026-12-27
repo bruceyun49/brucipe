@@ -107,7 +107,7 @@ doLogin:'Log in', doSignup:'Sign up', google:'Continue with Google', orEmail:'or
 resetSent:'Check your email for a link to reset your password.', confirmSent:'Almost done — check your email and tap the link to confirm your account, then log in.',
 authErr:m=>m||'Something went wrong. Try again.', newPw:'Choose a new password', setPw:'Save new password', pwSaved:'Password updated.',
 gateTitle:'Log in to use this', gateGro:'Log in to make grocery lists and keep your shopping history.', gateAdd:'Log in to add your own recipes.', gateSave:'Log in to save recipes you like.',
-account:'Your account', profilePhoto:'Profile photo', needSchema:'Profile photos need a database update: run supabase/schema.sql again in the Supabase SQL Editor.', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
+account:'Your account', editProfile:'Edit profile', language:'Language', refLinks:'Reference links', refPh:'https://…', addLink:'+ Add link', removeLink:'Remove link', refHint:'Websites or videos this recipe comes from, or that help with it.', linksSchema:'Saved — but reference links need a database update: run supabase/schema.sql again in Supabase.', noBio:'No bio yet.', profilePhoto:'Profile photo', needSchema:'Profile photos need a database update: run supabase/schema.sql again in the Supabase SQL Editor.', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
 cookPage:'Cook', noCookRecipes:'No public recipes yet.', notConfigured:'Brucipe isn’t connected to its database yet. Fill in config.js — see the README.' },
 ko: { privacy:'개인정보 처리방침', terms:'이용약관', home:'홈', recipes:'레시피', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
 heroTitle:'오늘은 뭘 만들까요?', heroSub:n=>`레시피 ${n}개가 모여 있어요. 요리 이름이나 냉장고 속 재료로 찾아보세요.`, heroEmpty:'함께 만드는 레시피북이에요. 첫 레시피를 직접 쓰거나, 링크를 붙여넣어 자동으로 채워보세요.',
@@ -149,7 +149,7 @@ doLogin:'로그인', doSignup:'가입하기', google:'Google로 계속하기', o
 resetSent:'이메일로 비밀번호 재설정 링크를 보냈어요.', confirmSent:'거의 다 됐어요! 이메일의 확인 링크를 누른 뒤 로그인하세요.',
 authErr:m=>m||'문제가 생겼어요. 다시 시도해주세요.', newPw:'새 비밀번호 정하기', setPw:'새 비밀번호 저장', pwSaved:'비밀번호를 바꿨어요.',
 gateTitle:'로그인이 필요해요', gateGro:'로그인하면 장보기 목록을 만들고 구매 기록을 남길 수 있어요.', gateAdd:'로그인하면 나만의 레시피를 추가할 수 있어요.', gateSave:'로그인하면 마음에 드는 레시피를 저장할 수 있어요.',
-account:'내 계정', profilePhoto:'프로필 사진', needSchema:'프로필 사진을 쓰려면 데이터베이스 업데이트가 필요해요: Supabase SQL Editor에서 supabase/schema.sql을 다시 실행해주세요.', changePhoto:'사진 바꾸기', addProfilePhoto:'사진 추가', removePhoto2:'삭제', photoUploading:'업로드 중…', photoHintP:'정사각형 사진이 가장 잘 어울려요. 내 레시피와 요리사 페이지에 표시돼요.', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
+account:'내 계정', editProfile:'프로필 수정', language:'언어', refLinks:'참고 링크', refPh:'https://…', addLink:'+ 링크 추가', removeLink:'링크 삭제', refHint:'레시피 출처나 참고할 만한 웹사이트·영상 링크', linksSchema:'저장했지만 참고 링크를 쓰려면 데이터베이스 업데이트가 필요해요: Supabase에서 supabase/schema.sql을 다시 실행해주세요.', noBio:'아직 소개가 없어요.', profilePhoto:'프로필 사진', needSchema:'프로필 사진을 쓰려면 데이터베이스 업데이트가 필요해요: Supabase SQL Editor에서 supabase/schema.sql을 다시 실행해주세요.', changePhoto:'사진 바꾸기', addProfilePhoto:'사진 추가', removePhoto2:'삭제', photoUploading:'업로드 중…', photoHintP:'정사각형 사진이 가장 잘 어울려요. 내 레시피와 요리사 페이지에 표시돼요.', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
 cookPage:'요리사', noCookRecipes:'아직 공개 레시피가 없어요.', notConfigured:'Brucipe가 아직 데이터베이스에 연결되지 않았어요. config.js를 채워주세요 (README 참고).' } };
 let LANG = 'en'; try { const l = localStorage.getItem('brucipe-lang'); if (l === 'ko' || l === 'en') LANG = l; else if ((navigator.language || '').startsWith('ko')) LANG = 'ko'; } catch (e) {}
 const t = (k, ...a) => { const v = T[LANG][k] ?? T.en[k]; return typeof v === 'function' ? v(...a) : v; };
@@ -336,7 +336,7 @@ function vRecipe(id){
  const r=S.recipes.find(x=>x.id===id);
  if(!r)return`<section class="b g"><div class="wrap empty">${S.loaded?`<h3>${t('notFound')}</h3><p><a href="#recipes">${t('back')}</a></p>`:`<h3>${t('loading')}</h3>`}</div></section>`;
  const ps=r.photos||[],k=S.scale,inList=!!S.gro.sel[r.id],own=mine(r),fav=S.favs.has(r.id),admin=S.me&&S.me.is_admin,isPin=S.pin&&S.pin.recipe_id===r.id;
- let host='';try{if(/^https:\/\//.test(r.source||''))host=new URL(r.source).hostname}catch(e){}
+ const refs=(Array.isArray(r.links)&&r.links.length?r.links:r.source?[r.source]:[]).filter(u=>/^https?:\/\//.test(u)).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return{u,h}});
  return`${notice()}<section class="b g"><div class="wrap">
  <p style="margin:0 0 14px"><a href="#recipes" style="color:var(--soft)">${t('allRecipes')}</a></p>
  <div class="rhead"><div><div class="gal" id="gal" tabindex="0">${ps.length?ps.map(p=>`<div><img src="${esc(pURL(p))}" alt="${esc(r.title)}"></div>`).join(''):`<div>${ph(r)}</div>`}</div>
@@ -350,7 +350,7 @@ function vRecipe(id){
  ${own?`<a class="btn ghost" href="#edit-${esc(r.id)}">${t('edit')}</a><button class="btn ghost" id="del">${t('del')}</button>`:`<button class="btn ghost heart ${fav?'on':''}" id="fav">${fav?t('saved'):t('save')}</button>`}
  ${admin&&r.is_public!==false?`<button class="btn ghost" id="pin">${isPin?t('unpin'):t('pin')}</button>`:''}</div>
  <div id="delc" hidden class="msg err" style="margin-top:12px">${esc(t('delQ',r.title))} <button class="btn sm red" id="dely">${t('del')}</button> <button class="btn sm ghost" id="deln">${t('keep')}</button></div>
- ${host?`<p class="note" style="margin-top:14px">${t('from')} <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(host)}</a></p>`:''}
+ ${refs.length?`<div class="refs"><span class="note">${t('refLinks')}</span>${refs.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener nofollow">${esc(x.h)} ↗</a>`).join('')}</div>`:''}
  </div></div>
  <div class="two"><div class="paper"><div class="row" style="margin:0"><h2>${t('ingredients')}</h2><div class="seg" role="group" aria-label="${t('scale')}">${[.5,1,2,3].map(x=>`<button data-k="${x}" class="${x===k?'on':''}">${x===.5?'½':x}×</button>`).join('')}</div></div>
  <ul class="ing">${ingsOf(r).map(i=>`<li><span class="q">${esc(amt(i.q!=null?i.q*k:null,i.q2!=null?i.q2*k:null,i.u))}</span><span>${esc(i.n)}</span></li>`).join('')||`<li>${t('noIng')}</li>`}</ul></div>
@@ -363,8 +363,8 @@ function vForm(id){
  if(id&&!r)return vRecipe(id);
  if(r&&!mine(r))return vRecipe(id);
  if(!S.draft||S.draft._for!==(id||'new')){
-  S.draft=r?{_for:id,title:r.title,type:r.type||'',category:catName(r.category||''),level:r.level||1,time:r.time_min||'',servings:r.servings||'',ing:ingsOf(r).map(i=>i.t).join('\n'),steps:(r.steps||[]).join('\n'),notes:r.notes||'',source:r.source||'',photos:[...(r.photos||[])],pub:r.is_public!==false}
-  :{_for:'new',title:'',type:'Main Dish',category:'',level:1,time:'',servings:'',ing:'',steps:'',notes:'',source:'',photos:[],pub:true}}
+  S.draft=r?{_for:id,title:r.title,type:r.type||'',category:catName(r.category||''),level:r.level||1,time:r.time_min||'',servings:r.servings||'',ing:ingsOf(r).map(i=>i.t).join('\n'),steps:(r.steps||[]).join('\n'),notes:r.notes||'',source:r.source||'',links:(Array.isArray(r.links)&&r.links.length?[...r.links]:r.source?[r.source]:['']),photos:[...(r.photos||[])],pub:r.is_public!==false}
+  :{_for:'new',title:'',type:'Main Dish',category:'',level:1,time:'',servings:'',ing:'',steps:'',notes:'',source:'',links:[''],photos:[],pub:true}}
  const d=S.draft;
  const catOpts=[...new Set([...CATS,...S.recipes.map(x=>x.category).filter(Boolean)])].map(c=>`<option value="${esc(catName(c))}">`).join('');
  return`<section class="b g"><div class="wrap"><h1 style="margin-bottom:20px">${r?t('editRecipe'):t('newRecipe')}</h1>
@@ -375,6 +375,8 @@ function vForm(id){
   <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">${t('pasteOr')}</summary><textarea id="imtxt" style="margin-top:8px;min-height:120px" placeholder="${t('pastePh')}"></textarea><button type="button" class="btn sm" id="imtgo" style="margin-top:8px">${t('fillText')}</button></details>
   <p id="imst" class="msg" hidden style="margin-top:10px"></p></div>
  <div><label for="f-title">${t('title')}</label><input id="f-title" required maxlength="120" value="${esc(d.title)}" placeholder="${t('titlePh')}"></div>
+ <div><label>${t('refLinks')}</label><div class="reflinks">${d.links.map((u,i)=>`<div class="refrow"><input class="reflink" id="ref-${i}" type="url" inputmode="url" maxlength="500" placeholder="${t('refPh')}" aria-label="${t('refLinks')} ${i+1}" value="${esc(u)}"><button type="button" class="btn sm ghost" data-rmlink="${i}" aria-label="${t('removeLink')}">×</button></div>`).join('')}</div>
+ <button type="button" class="btn sm ghost" id="addlink" style="margin-top:8px">${t('addLink')}</button><p class="hint">${t('refHint')}</p></div>
  <div><label>${t('typeL')}</label><div class="chips" style="flex-wrap:wrap">${TYPES.map(x=>`<button type="button" class="chip ${d.type===x?'on':''}" data-ty="${esc(x)}">${esc(typeName(x))}</button>`).join('')}</div></div>
  <div class="f2"><div><label for="f-cat">${t('catL2')}</label><input id="f-cat" list="catl" maxlength="40" value="${esc(d.category)}" placeholder="${t('catPh')}"><datalist id="catl">${catOpts}</datalist></div>
  <div><label for="f-time">${t('totalTime')}</label><input id="f-time" type="number" min="0" inputmode="numeric" value="${esc(d.time)}" placeholder="30"></div>
@@ -474,19 +476,28 @@ function vLogin(){
  <button class="btn red" id="asub">${up?t('doSignup'):t('doLogin')}</button>
  <button type="button" class="linkb" data-auth="${up?'login':'signup'}" style="font-size:15px">${up?t('toLogin'):t('toSignup')}</button>
  ${up?'':`<button type="button" class="linkb" data-auth="forgot" style="font-size:14px;color:var(--soft)">${t('forgot')}</button>`}
+ <button type="button" class="linkb" data-lang="toggle" style="font-size:14px;color:var(--soft)">${t('langBtn')}</button>
  </form></section>`}
 function vMe(){
  if(!S.user)return vLogin();
  const p=S.me||{};const n=S.recipes.filter(mine).length;
- return`${notice()}<section class="b g"><form class="auth" id="mef"><div class="cook" style="border:0;padding:0">${av(S.user.id)}<div><h1 style="font-size:28px">${t('account')}</h1><div class="note">${esc(S.user.email||'')} · ${t('cookRecipes',n)}</div></div></div>
+ if(!S.meEdit)return`${notice()}<section class="b g"><div class="auth">
+ ${S.authMsg?`<p class="msg">${esc(S.authMsg)}</p>`:''}${S.authErr?`<p class="msg err">${esc(S.authErr)}</p>`:''}
+ <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px"><span style="width:88px;height:88px;display:block">${av(S.user.id,'xl')}</span>
+ <h1 style="font-size:30px">${esc(cookName(S.user.id))}</h1>
+ <p style="margin:0;color:${p.bio?'var(--ink)':'var(--soft)'}">${esc(p.bio||t('noBio'))}</p>
+ <div class="note">${esc(S.user.email||'')} · ${t('cookRecipes',n)}</div></div>
+ <div class="acts" style="justify-content:center"><button type="button" class="btn red" id="meedit">${t('editProfile')}</button><a class="btn ghost" href="#u-${esc(S.user.id)}">${t('viewMyPage')}</a></div>
+ <div class="setrow"><span>${t('language')}</span><div class="seg" role="group" aria-label="${t('language')}"><button type="button" data-lang="en" class="${LANG==='en'?'on':''}" aria-pressed="${LANG==='en'}">English</button><button type="button" data-lang="ko" class="${LANG==='ko'?'on':''}" aria-pressed="${LANG==='ko'}">한국어</button></div></div>
+ <button type="button" class="btn ghost" id="logout">${t('logout')}</button></div></section>`;
+ return`${notice()}<section class="b g"><form class="auth" id="mef"><div class="cook" style="border:0;padding:0">${av(S.user.id)}<div><h1 style="font-size:28px">${t('editProfile')}</h1><div class="note">${esc(S.user.email||'')} · ${t('cookRecipes',n)}</div></div></div>
  ${S.authMsg?`<p class="msg">${esc(S.authMsg)}</p>`:''}${S.authErr?`<p class="msg err">${esc(S.authErr)}</p>`:''}
  <div><label>${t('profilePhoto')}</label><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="width:88px;height:88px;display:block">${av(S.user.id,'xl')}</span>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn sm red" for="m-ph" style="margin:0;cursor:pointer">${avSrc(S.user.id)?t('changePhoto'):t('addProfilePhoto')}</label>${avSrc(S.user.id)?`<button type="button" class="btn sm ghost" id="avrm">${t('removePhoto2')}</button>`:''}</div></div>
  <input id="m-ph" type="file" accept="image/*" hidden><p class="hint" id="avst">${t('photoHintP')}</p></div>
  <div><label for="m-name">${t('yourName')}</label><input id="m-name" required maxlength="40" value="${esc(p.display_name||'')}"></div>
  <div><label for="m-bio">${t('bio')}</label><textarea id="m-bio" maxlength="200" style="min-height:80px" placeholder="${t('bioPh')}">${esc(p.bio||'')}</textarea></div>
- <div class="acts"><button class="btn red">${t('saveProfile')}</button><a class="btn ghost" href="#u-${esc(S.user.id)}">${t('viewMyPage')}</a></div>
- <button type="button" class="btn ghost" id="logout">${t('logout')}</button></form></section>`}
+ <div class="acts"><button class="btn red">${t('saveProfile')}</button><button type="button" class="btn ghost" id="mecancel">${t('cancel')}</button></div></form></section>`}
 
 /* ================= render & routing ================= */
 function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';
@@ -495,7 +506,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';
 let lastView='';
 function renderNav(){
  document.documentElement.lang=LANG;
- document.querySelectorAll('nav [data-k], footer [data-k]').forEach(a=>a.textContent=t(a.dataset.k));$('#lang').textContent=t('langBtn');
+ document.querySelectorAll('nav [data-k], footer [data-k]').forEach(a=>a.textContent=t(a.dataset.k));document.querySelectorAll('[data-lang="toggle"]').forEach(b=>b.textContent=t('langBtn'));
  $('#acct').innerHTML=S.user?`<a class="acct av" href="#me" style="background:${avColor(S.user.id)};color:#fff" aria-label="${t('account')}">${avInner(S.user.id)}</a>`:`<a class="acct login" href="#login">${t('login')}</a>`;
  const[v]=route();document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='recipe'||v==='cook'?'recipes':v==='edit'?'add':v==='history'?'grocery':v)));}
 function render(keepScroll){
@@ -511,8 +522,9 @@ function render(keepScroll){
  if(extV&&$('#ext'))$('#ext').value=extV;
  if(focused){const el=document.getElementById(focused);if(el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA')){el.focus();try{el.setSelectionRange(sel,sel)}catch(e){}}}
  if(focused==='ext'&&$('#ext'))showSug();}
-addEventListener('hashchange',()=>{const[v]=route();if(v!=='add'&&v!=='edit')S.draft=null;if(v!=='recipe')S.scale=1;if(v!=='grocery'){S.flash='';S.saveOpen=false}if(v!=='login'&&v!=='me'){S.authMsg='';S.authErr=''}S.delTrip=null;render()});
-$('#lang').addEventListener('click',()=>{readForm();if(S.draft)S.draft.category=catKey(S.draft.category);LANG=LANG==='en'?'ko':'en';if(S.draft)S.draft.category=catName(S.draft.category);try{localStorage.setItem('brucipe-lang',LANG)}catch(e){}render(true)});
+addEventListener('hashchange',()=>{const[v]=route();if(v!=='add'&&v!=='edit')S.draft=null;if(v!=='recipe')S.scale=1;if(v!=='grocery'){S.flash='';S.saveOpen=false}if(v!=='login'&&v!=='me'){S.authMsg='';S.authErr=''}if(v!=='me')S.meEdit=false;S.delTrip=null;render()});
+function setLang(l){readForm();if(S.draft)S.draft.category=catKey(S.draft.category);LANG=l==='ko'?'ko':'en';if(S.draft)S.draft.category=catName(S.draft.category);try{localStorage.setItem('brucipe-lang',LANG)}catch(e){}render(true)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.preventDefault();setLang(b.dataset.lang==='toggle'?(LANG==='en'?'ko':'en'):b.dataset.lang)}});
 
 /* ================= loading ================= */
 async function loadPublic(){
@@ -528,14 +540,15 @@ async function reload(){try{await loadPublic();await loadMine();S.err=''}catch(e
 /* ================= recipe form ================= */
 function readForm(){const d=S.draft;if(!d||!$('#rf'))return;
  d.title=$('#f-title').value;d.category=$('#f-cat').value;d.time=$('#f-time').value;d.servings=$('#f-serv').value;d.ing=$('#f-ing').value;d.steps=$('#f-steps').value;d.notes=$('#f-notes').value;
- const u=$('#imurl');if(u&&u.value)d.source=u.value}
+ const u=$('#imurl');if(u&&u.value)d.source=u.value;
+ const ls=[...document.querySelectorAll('.reflink')];if(ls.length)d.links=ls.map(x=>x.value)}
 function fillFrom(o){const d=S.draft;readForm();
  if(o.title)d.title=String(o.title).slice(0,120);if(o.category)d.category=catName(catKey(String(o.category)));if(TYPES.includes(o.type))d.type=o.type;
  if(o.level)d.level=Math.min(3,Math.max(1,Math.round(+o.level)||1));
  if(o.time)d.time=String(parseInt(o.time)||'');if(o.servings)d.servings=String(parseFloat(o.servings)||'');
  if(Array.isArray(o.ingredients)&&o.ingredients.length)d.ing=o.ingredients.map(String).join('\n');
  if(Array.isArray(o.steps)&&o.steps.length)d.steps=o.steps.map(String).join('\n');
- if(o.notes&&!d.notes)d.notes=String(o.notes);if(o.photo&&d.photos.length<12)d.photos.push(o.photo);if(o.source)d.source=o.source;render(true)}
+ if(o.notes&&!d.notes)d.notes=String(o.notes);if(o.photo&&d.photos.length<12)d.photos.push(o.photo);if(o.source){d.source=o.source;if(!d.links.includes(o.source)){const k=d.links.findIndex(x=>!x.trim());if(k>=0)d.links[k]=o.source;else d.links.unshift(o.source)}}render(true)}
 async function importIt(kind){
  const show=(x,err)=>{const st=$('#imst');if(!st)return;st.hidden=false;st.textContent=x;st.className='msg'+(err?' err':'')};
  if(kind==='text'){const x=$('#imtxt').value.trim();if(x.length<20)return show(t('needText'),1);const o=parseRecipeText(x);if(!o.ingredients.length)return show(t('textFail'),1);fillFrom(o);show(t('filled'));return}
@@ -556,9 +569,12 @@ async function saveRecipe(e){e.preventDefault();readForm();const d=S.draft,st=$(
  const rec={title:d.title.trim().slice(0,120),type:TYPES.includes(d.type)?d.type:'',category:(catKey(d.category)||'Other').slice(0,40),level:+d.level||1,
   time_min:d.time?Math.max(0,parseInt(d.time)):null,servings:d.servings?Math.max(0,+d.servings):null,
   ingredients:d.ing.split('\n').map(parseIng).filter(Boolean).map(i=>({q:i.q,q2:i.q2,u:i.u,n:i.n,t:i.t})),
-  steps:d.steps.split('\n').map(s=>s.trim()).filter(Boolean),notes:d.notes.trim().slice(0,4000),source:/^https:\/\//.test(d.source||'')?d.source.trim():'',photos:d.photos.slice(0,12),is_public:!!d.pub};
+  steps:d.steps.split('\n').map(s=>s.trim()).filter(Boolean),notes:d.notes.trim().slice(0,4000),photos:d.photos.slice(0,12),is_public:!!d.pub};
+ const links=[...new Set((d.links||[]).map(x=>x.trim()).filter(x=>/^https?:\/\/[^\s]+$/.test(x)))].slice(0,10);
+ rec.links=links;rec.source=(links.find(x=>/^https:\/\//.test(x))||(/^https:\/\//.test(d.source||'')?d.source.trim():'')).slice(0,500);
  $('#save').disabled=true;
- try{const id=await API.saveRecipe(rec,d._for==='new'?null:d._for);S.draft=null;await reload();location.hash='r-'+id}
+ try{let id;try{id=await API.saveRecipe(rec,d._for==='new'?null:d._for)}catch(e1){if(!/links/.test((e1&&e1.message)||''))throw e1;delete rec.links;id=await API.saveRecipe(rec,d._for==='new'?null:d._for);S.err=t('linksSchema')}
+  S.draft=null;await reload();location.hash='r-'+id}
  catch(err){$('#save').disabled=false;st.hidden=false;st.textContent=t('errSave',err&&err.message)}}
 
 /* ================= profile photo ================= */
@@ -634,7 +650,7 @@ app.addEventListener('submit',async e=>{const x=e.target;
    else await API.signIn(em,pw)}catch(err){S.authErr=t('authErr',err&&err.message)}render(true)}
  if(x.id==='ff'){e.preventDefault();S.authErr='';try{await API.resetPassword($('#a-em').value.trim());S.authMsg=t('resetSent')}catch(err){S.authErr=t('authErr',err&&err.message)}render(true)}
  if(x.id==='pwf'){e.preventDefault();S.authErr='';try{await API.updatePassword($('#a-pw').value);S.authMode='login';S.authMsg=t('pwSaved');location.hash='me'}catch(err){S.authErr=t('authErr',err&&err.message)}render(true)}
- if(x.id==='mef'){e.preventDefault();S.authErr='';S.authMsg='';try{await API.updateProfile({display_name:$('#m-name').value.trim().slice(0,40)||'Cook',bio:$('#m-bio').value.trim().slice(0,200)});await reload();S.authMsg=t('profileSaved')}catch(err){S.authErr=t('authErr',err&&err.message)}render(true)}});
+ if(x.id==='mef'){e.preventDefault();S.authErr='';S.authMsg='';try{await API.updateProfile({display_name:$('#m-name').value.trim().slice(0,40)||'Cook',bio:$('#m-bio').value.trim().slice(0,200)});await reload();S.meEdit=false;S.authMsg=t('profileSaved')}catch(err){S.authErr=t('authErr',err&&err.message)}render(true)}});
 app.addEventListener('keydown',e=>{
  if(e.target.id==='ext'){if(e.key==='ArrowDown'){e.preventDefault();if($('#sug').hidden)showSug();moveSug(1)}else if(e.key==='ArrowUp'){e.preventDefault();moveSug(-1)}else if(e.key==='Escape')hideSug()}
  if(e.target.id==='gq'&&e.key==='Enter'){e.preventDefault();const b=$('#gqadd');if(b&&!document.querySelector('.pickl li'))b.click()}
@@ -676,6 +692,10 @@ app.addEventListener('click',async e=>{
  if(b.dataset.hv){S.hv=b.dataset.hv;render(true)}if(b.dataset.deltrip){S.delTrip=b.dataset.deltrip;render(true)}if(b.id==='dtno'){S.delTrip=null;render(true)}
  if(b.id==='dtyes'){const id=S.delTrip;S.delTrip=null;try{await API.deleteTrip(id);S.trips=S.trips.filter(x=>x.id!==id)}catch(err){S.err=t('errDel')}render(true)}
  if(b.id==='avrm'){setAvatar(null);return}
+ if(b.id==='meedit'){S.meEdit=true;S.authMsg='';S.authErr='';render(true);return}
+ if(b.id==='mecancel'){S.meEdit=false;S.authErr='';render(true);return}
+ if(b.id==='addlink'){readForm();if(S.draft.links.length<10)S.draft.links.push('');render(true);const ins=document.querySelectorAll('.reflink');if(ins.length)ins[ins.length-1].focus();return}
+ if(b.dataset.rmlink!=null){readForm();S.draft.links.splice(+b.dataset.rmlink,1);if(!S.draft.links.length)S.draft.links.push('');render(true);return}
  if(b.id==='logout'){await API.signOut();location.hash='home'}});
 
 /* ================= boot ================= */

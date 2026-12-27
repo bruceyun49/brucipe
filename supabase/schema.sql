@@ -66,6 +66,11 @@ create table if not exists public.recipes (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+-- Reference links (websites or videos), up to 10 per recipe
+alter table public.recipes add column if not exists links jsonb not null default '[]'::jsonb;
+alter table public.recipes drop constraint if exists recipes_links_check;
+alter table public.recipes add constraint recipes_links_check
+  check (jsonb_typeof(links) = 'array' and jsonb_array_length(links) <= 10);
 create index if not exists recipes_owner_idx on public.recipes(owner);
 create index if not exists recipes_public_idx on public.recipes(is_public, created_at desc);
 
