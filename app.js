@@ -107,7 +107,7 @@ doLogin:'Log in', doSignup:'Sign up', google:'Continue with Google', orEmail:'or
 resetSent:'Check your email for a link to reset your password.', confirmSent:'Almost done — check your email and tap the link to confirm your account, then log in.',
 authErr:m=>m||'Something went wrong. Try again.', newPw:'Choose a new password', setPw:'Save new password', pwSaved:'Password updated.',
 gateTitle:'Log in to use this', gateGro:'Log in to make grocery lists and keep your shopping history.', gateAdd:'Log in to add your own recipes.', gateSave:'Log in to save recipes you like.',
-account:'Your account', editProfile:'Edit profile', language:'Language', refLinks:'Reference links', refPh:'https://…', addLink:'+ Add link', removeLink:'Remove link', refHint:'Websites or videos this recipe comes from, or that help with it.', linksSchema:'Saved — but reference links need a database update: run supabase/schema.sql again in Supabase.', noBio:'No bio yet.', profilePhoto:'Profile photo', needSchema:'Profile photos need a database update: run supabase/schema.sql again in the Supabase SQL Editor.', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
+account:'Your account', menu:'Menu', closeMenu:'Close menu', editProfile:'Edit profile', language:'Language', refLinks:'Reference links', refPh:'https://…', addLink:'+ Add link', removeLink:'Remove link', refHint:'Websites or videos this recipe comes from, or that help with it.', linksSchema:'Saved — but reference links need a database update: run supabase/schema.sql again in Supabase.', noBio:'No bio yet.', profilePhoto:'Profile photo', needSchema:'Profile photos need a database update: run supabase/schema.sql again in the Supabase SQL Editor.', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
 cookPage:'Cook', noCookRecipes:'No public recipes yet.', notConfigured:'Brucipe isn’t connected to its database yet. Fill in config.js — see the README.' },
 ko: { privacy:'개인정보 처리방침', terms:'이용약관', home:'홈', recipes:'레시피', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
 heroTitle:'오늘은 뭘 만들까요?', heroSub:n=>`레시피 ${n}개가 모여 있어요. 요리 이름이나 냉장고 속 재료로 찾아보세요.`, heroEmpty:'함께 만드는 레시피북이에요. 첫 레시피를 직접 쓰거나, 링크를 붙여넣어 자동으로 채워보세요.',
@@ -149,7 +149,7 @@ doLogin:'로그인', doSignup:'가입하기', google:'Google로 계속하기', o
 resetSent:'이메일로 비밀번호 재설정 링크를 보냈어요.', confirmSent:'거의 다 됐어요! 이메일의 확인 링크를 누른 뒤 로그인하세요.',
 authErr:m=>m||'문제가 생겼어요. 다시 시도해주세요.', newPw:'새 비밀번호 정하기', setPw:'새 비밀번호 저장', pwSaved:'비밀번호를 바꿨어요.',
 gateTitle:'로그인이 필요해요', gateGro:'로그인하면 장보기 목록을 만들고 구매 기록을 남길 수 있어요.', gateAdd:'로그인하면 나만의 레시피를 추가할 수 있어요.', gateSave:'로그인하면 마음에 드는 레시피를 저장할 수 있어요.',
-account:'내 계정', editProfile:'프로필 수정', language:'언어', refLinks:'참고 링크', refPh:'https://…', addLink:'+ 링크 추가', removeLink:'링크 삭제', refHint:'레시피 출처나 참고할 만한 웹사이트·영상 링크', linksSchema:'저장했지만 참고 링크를 쓰려면 데이터베이스 업데이트가 필요해요: Supabase에서 supabase/schema.sql을 다시 실행해주세요.', noBio:'아직 소개가 없어요.', profilePhoto:'프로필 사진', needSchema:'프로필 사진을 쓰려면 데이터베이스 업데이트가 필요해요: Supabase SQL Editor에서 supabase/schema.sql을 다시 실행해주세요.', changePhoto:'사진 바꾸기', addProfilePhoto:'사진 추가', removePhoto2:'삭제', photoUploading:'업로드 중…', photoHintP:'정사각형 사진이 가장 잘 어울려요. 내 레시피와 요리사 페이지에 표시돼요.', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
+account:'내 계정', menu:'메뉴', closeMenu:'메뉴 닫기', editProfile:'프로필 수정', language:'언어', refLinks:'참고 링크', refPh:'https://…', addLink:'+ 링크 추가', removeLink:'링크 삭제', refHint:'레시피 출처나 참고할 만한 웹사이트·영상 링크', linksSchema:'저장했지만 참고 링크를 쓰려면 데이터베이스 업데이트가 필요해요: Supabase에서 supabase/schema.sql을 다시 실행해주세요.', noBio:'아직 소개가 없어요.', profilePhoto:'프로필 사진', needSchema:'프로필 사진을 쓰려면 데이터베이스 업데이트가 필요해요: Supabase SQL Editor에서 supabase/schema.sql을 다시 실행해주세요.', changePhoto:'사진 바꾸기', addProfilePhoto:'사진 추가', removePhoto2:'삭제', photoUploading:'업로드 중…', photoHintP:'정사각형 사진이 가장 잘 어울려요. 내 레시피와 요리사 페이지에 표시돼요.', yourName:'표시 이름', bio:'소개', bioPh:'휴스턴에 사는 집밥 요리사. 한식을 좋아해요.', saveProfile:'저장', profileSaved:'저장했어요.', logout:'로그아웃', viewMyPage:'내 요리사 페이지 보기',
 cookPage:'요리사', noCookRecipes:'아직 공개 레시피가 없어요.', notConfigured:'Brucipe가 아직 데이터베이스에 연결되지 않았어요. config.js를 채워주세요 (README 참고).' } };
 let LANG = 'en'; try { const l = localStorage.getItem('brucipe-lang'); if (l === 'ko' || l === 'en') LANG = l; else if ((navigator.language || '').startsWith('ko')) LANG = 'ko'; } catch (e) {}
 const t = (k, ...a) => { const v = T[LANG][k] ?? T.en[k]; return typeof v === 'function' ? v(...a) : v; };
@@ -506,9 +506,9 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';
 let lastView='';
 function renderNav(){
  document.documentElement.lang=LANG;
- document.querySelectorAll('nav [data-k], footer [data-k]').forEach(a=>a.textContent=t(a.dataset.k));document.querySelectorAll('[data-lang="toggle"]').forEach(b=>b.textContent=t('langBtn'));
+ document.querySelectorAll('nav [data-k], footer [data-k]').forEach(a=>a.textContent=t(a.dataset.k));document.querySelectorAll('[data-lang="toggle"]').forEach(b=>b.textContent=t('langBtn'));$('#menubtn').setAttribute('aria-label',t('menu'));$('#menuclose').setAttribute('aria-label',t('closeMenu'));
  $('#acct').innerHTML=S.user?`<a class="acct av" href="#me" style="background:${avColor(S.user.id)};color:#fff" aria-label="${t('account')}">${avInner(S.user.id)}</a>`:`<a class="acct login" href="#login">${t('login')}</a>`;
- const[v]=route();document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='recipe'||v==='cook'?'recipes':v==='edit'?'add':v==='history'?'grocery':v)));}
+ const[v]=route();document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='recipe'||v==='cook'?'recipes':v==='edit'?'add':v)));}
 function render(keepScroll){
  renderNav();
  if(!API){app.innerHTML=`<section class="b g"><div class="wrap empty">${emptyArt()}<h3>${t('notConfigured')}</h3></div></section>`;return}
@@ -523,6 +523,14 @@ function render(keepScroll){
  if(focused){const el=document.getElementById(focused);if(el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA')){el.focus();try{el.setSelectionRange(sel,sel)}catch(e){}}}
  if(focused==='ext'&&$('#ext'))showSug();}
 addEventListener('hashchange',()=>{const[v]=route();if(v!=='add'&&v!=='edit')S.draft=null;if(v!=='recipe')S.scale=1;if(v!=='grocery'){S.flash='';S.saveOpen=false}if(v!=='login'&&v!=='me'){S.authMsg='';S.authErr=''}if(v!=='me')S.meEdit=false;S.delTrip=null;render()});
+/* hamburger menu (phones / narrow windows) */
+function setMenu(open){document.body.classList.toggle('menu-open',open);$('#scrim').hidden=!open;$('#menubtn').setAttribute('aria-expanded',String(open));
+ if(open){const a=document.querySelector('#navmenu a');if(a)a.focus()}else if(document.activeElement&&document.activeElement.closest('#navmenu'))$('#menubtn').focus()}
+$('#menubtn').addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$('#menuclose').addEventListener('click',()=>setMenu(false));
+$('#scrim').addEventListener('click',()=>setMenu(false));
+$('#navmenu').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))setMenu(false)});
 function setLang(l){readForm();if(S.draft)S.draft.category=catKey(S.draft.category);LANG=l==='ko'?'ko':'en';if(S.draft)S.draft.category=catName(S.draft.category);try{localStorage.setItem('brucipe-lang',LANG)}catch(e){}render(true)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.preventDefault();setLang(b.dataset.lang==='toggle'?(LANG==='en'?'ko':'en'):b.dataset.lang)}});
 
