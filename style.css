@@ -4,7 +4,7 @@
 --tom:light-dark(#731328,#FDEFD6);--on:light-dark(#FDEFD6,#731328);--tomtx:light-dark(#731328,#FEC40B);
 --warm:light-dark(#FEC40B,#FEC40B);--onwarm:light-dark(#5C1020,#5C1020);
 --card:light-dark(#FFF8EA,#38111A);--line:light-dark(#EDD7B3,#56202C);
---field:light-dark(#FFFCF5,#2D0D15);--navbg:light-dark(#FFFDF8,#160509);--herb:light-dark(#E9AE00,#FEC40B);--font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+--field:light-dark(#FFFCF5,#2D0D15);--navbg:light-dark(#FFFDF8,#160509);--bowlin:light-dark(#4E0C1B,#CDB28A);--herb:light-dark(#E9AE00,#FEC40B);--font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -209,7 +209,7 @@ a{color:var(--tomtx)}
 .tools .search{grid-column:1/-1}
 }
 nav .logo{flex:none}
-@media(max-width:600px){nav .logo{font-size:23px}nav .logo svg{width:32px;height:32px}nav a.add{display:none}}
+@media(max-width:600px){nav .logo{font-size:23px}nav .logo svg{width:40px;height:30px}nav a.add{display:none}}
 .hero .btn.red{background:var(--warm);color:var(--onwarm)}
 nav .tabs{background:transparent}
 @media(max-width:900px){nav .tabs{background:var(--navbg);border-top:2px solid var(--line);box-shadow:0 -6px 18px -10px rgba(80,10,25,.35)}}
