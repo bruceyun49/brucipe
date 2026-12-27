@@ -72,7 +72,7 @@ heroTitle:'What are we cooking today?', heroSub:n=>`${n} recipe${n>1?'s':''} fro
 searchPh:'Search recipes or ingredients…', addNew:'+ Add new recipe', makeList:'Make grocery list',
 spotlight:'Spotlight', spotPinned:'Featured', byCook:n=>`by ${n}`, cookRecipes:n=>`${n} recipe${n>1?'s':''}`, seeCook:n=>`See all of ${n}'s recipes →`, moreFrom:n=>`More from ${n}`,
 cooks:'Cooks', recent:'Recently added', seeAll:'See all', noRecipes:'No recipes yet', noRecipesHint:'Tap “+ Add new recipe” to start the collection.',
-all:'All', scopeAll:'Everyone', scopeMine:'My recipes', nameRecipes:n=>`${n}'s Recipes`, scopeSaved:'Saved', searchNameIng:'Search name or ingredient…', sNew:'Newest', sAz:'A–Z', sEasy:'Easiest', sHard:'Hardest', sortL:'Sort',
+all:'All', scopeAll:'Everyone', scopeMine:'My recipes', viewL:'View', viewGrid:'App view', viewList:'List view', nameRecipes:n=>`${n}'s Recipes`, scopeSaved:'Saved', searchNameIng:'Search name or ingredient…', sNew:'Newest', sAz:'A–Z', sEasy:'Easiest', sHard:'Hardest', sortL:'Sort',
 nothing:'Nothing matches', nothingHint:'Try another word or category.', addFirst:'Add your first one',
 notFound:'Recipe not found', back:'Back to recipes', loading:'Loading…', allRecipes:'← All recipes',
 level:'Level', time:'Time', serves:'Serves', min:'min', onList:'✓ On grocery list', addList:'+ Add to grocery list', edit:'Edit', del:'Delete',
@@ -114,7 +114,7 @@ heroTitle:'오늘은 뭘 만들까요?', heroSub:n=>`레시피 ${n}개가 모여
 searchPh:'레시피나 재료 검색…', addNew:'+ 새 레시피 추가', makeList:'장보기 목록 만들기',
 spotlight:'오늘의 스포트라이트', spotPinned:'추천', byCook:n=>`${n}님의 레시피`, cookRecipes:n=>`레시피 ${n}개`, seeCook:n=>`${n}님의 레시피 모두 보기 →`, moreFrom:n=>`${n}님의 다른 레시피`,
 cooks:'요리하는 사람들', recent:'최근 추가', seeAll:'전체 보기', noRecipes:'아직 레시피가 없어요', noRecipesHint:'“+ 새 레시피 추가”를 눌러 시작해보세요.',
-all:'전체', scopeAll:'모두', scopeMine:'내 레시피', nameRecipes:n=>`${n}님의 레시피`, scopeSaved:'저장함', searchNameIng:'요리 이름이나 재료 검색…', sNew:'최신순', sAz:'이름순', sEasy:'쉬운 순', sHard:'어려운 순', sortL:'정렬',
+all:'전체', scopeAll:'모두', scopeMine:'내 레시피', viewL:'보기 방식', viewGrid:'카드형', viewList:'목록형', nameRecipes:n=>`${n}님의 레시피`, scopeSaved:'저장함', searchNameIng:'요리 이름이나 재료 검색…', sNew:'최신순', sAz:'이름순', sEasy:'쉬운 순', sHard:'어려운 순', sortL:'정렬',
 nothing:'찾는 레시피가 없어요', nothingHint:'다른 단어나 카테고리로 찾아보세요.', addFirst:'첫 레시피 추가하기',
 notFound:'레시피를 찾을 수 없어요', back:'레시피 목록으로', loading:'불러오는 중…', allRecipes:'← 전체 레시피',
 level:'난이도', time:'시간', serves:'인분', min:'분', onList:'✓ 장보기 목록에 있음', addList:'+ 장보기 목록에 추가', edit:'수정', del:'삭제',
@@ -163,6 +163,8 @@ const catName = c => LANG === 'ko' && KOCAT[c] || c;
 const catKey = v => { v = v.trim(); for (const k in KOCAT) if (KOCAT[k] === v || k.toLowerCase() === v.toLowerCase()) return k; return v; };
 
 /* ================= state & helpers ================= */
+let VIEW='grid'; try{ if(localStorage.getItem('brucipe-view')==='list') VIEW='list'; }catch(e){}
+const gridCls = () => 'grid'+(VIEW==='list'?' list':'');
 const S = { user:null, me:null, profiles:{}, recipes:[], favs:new Set(), trips:[], pin:{}, loaded:false, err:'',
   gro:{sel:{},chk:{},extra:[]}, scope:'all', type:'All', cat:'All', q:'', gq:'', sort:'new', shuffle:0, scale:1, draft:null,
   hv:'date', hs:'', hsort:'freq', delTrip:null, saveOpen:false, flash:'', svWhat:null, svDate:'', svClear:true, authMode:'login', authMsg:'', authErr:'', after:'' };
@@ -259,7 +261,7 @@ function ph(r){const p=(r.photos||[])[0];
 const tcLine=r=>[r.type?typeName(r.type):'',r.category?catName(r.category):''].filter(Boolean).join(' · ');
 function meta(r){const c=tcLine(r);return`<div class="meta">${lvl(r.level)}${r.time_min?`<span>${esc(r.time_min)} ${t('min')}</span>`:''}</div>${c?`<div class="meta" style="margin-top:2px"><span>${esc(c)}</span></div>`:''}`}
 const byLine=r=>`<div class="by">${av(r.owner)}<span>${esc(cookName(r.owner))}</span>${r.is_public===false?' 🔒':''}</div>`;
-function card(r){return`<a class="card" href="#r-${esc(r.id)}"><div class="ph">${ph(r)}</div><div class="bd"><h3>${esc(r.title)}</h3>${meta(r)}${byLine(r)}</div></a>`}
+function card(r){const ln2=[t('lv')[+r.level||1],r.time_min?r.time_min+' '+t('min'):'',tcLine(r),cookName(r.owner)].filter(Boolean).join(' · ');return`<a class="card" href="#r-${esc(r.id)}"><div class="ph">${ph(r)}</div><div class="bd"><h3>${esc(r.title)}</h3><div class="ln2">${esc(ln2)}</div>${meta(r)}${byLine(r)}</div></a>`}
 function emptyArt(){return`<svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="150" cy="178" rx="110" ry="14" fill="var(--line)"/><rect x="60" y="90" width="180" height="80" rx="30" fill="var(--tom)"/><rect x="40" y="82" width="220" height="16" rx="8" fill="var(--ink)"/><rect x="28" y="110" width="34" height="12" rx="6" fill="var(--ink)"/><rect x="238" y="110" width="34" height="12" rx="6" fill="var(--ink)"/><path d="M115 70c0-16 16-16 16-32M150 70c0-16 16-16 16-32M185 70c0-16 16-16 16-32" stroke="var(--soft)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`}
 function notice(){return S.err?`<div class="g"><div class="wrap"><p class="msg err" style="margin-top:14px">${esc(S.err)}</p></div></div>`:''}
 function matches(r,q){q=q.toLowerCase().trim();if(!q)return true;return[r.title,r.type,typeName(r.type||''),r.category,catName(r.category||''),cookName(r.owner),...ingsOf(r).map(i=>i.n)].join(' ').toLowerCase().includes(q)}
@@ -291,7 +293,7 @@ function vHome(){
  <div class="acts" style="margin-top:16px"><a class="btn red" href="#add">${t('addNew')}</a><a class="btn ghost" style="border-color:currentColor;color:inherit" href="#grocery">${t('makeList')}</a></div></div>
  </div></header>${notice()}${spot}
  ${cookIds.length>1?`<section class="b g" style="padding-top:0"><div class="wrap"><div class="row"><h2>${t('cooks')}</h2></div><div class="cooks">${cookIds.sort((a,b)=>cnt(b)-cnt(a)).map(id=>`<a href="#u-${esc(id)}">${av(id)}${esc(cookName(id))}<br><small>${t('cookRecipes',cnt(id))}</small></a>`).join('')}</div></div></section>`:''}
- ${recent.length?`<section class="b g" style="padding-top:0"><div class="wrap"><div class="row"><h2>${t('recent')}</h2><a href="#recipes" class="btn sm ghost">${t('seeAll')}</a></div><div class="grid">${recent.map(card).join('')}</div></div></section>`
+ ${recent.length?`<section class="b g" style="padding-top:0"><div class="wrap"><div class="row"><h2>${t('recent')}</h2><a href="#recipes" class="btn sm ghost">${t('seeAll')}</a></div><div class="${gridCls()}">${recent.map(card).join('')}</div></div></section>`
  :S.loaded?`<section class="b g"><div class="wrap empty"><h3>${t('noRecipes')}</h3><p>${t('noRecipesHint')}</p></div></section>`:''}`}
 
 function vCats(){
@@ -318,17 +320,17 @@ function vList(){
  return`${notice()}<section class="b g"><div class="wrap"><div class="row"><h1>${S.user&&S.scope==='mine'?esc(t('nameRecipes',cookName(S.user.id))):t('recipes')}</h1><a class="btn red sm" href="#add">${t('add')}</a></div>
  ${S.user?`<div class="seg" role="group" style="margin-bottom:14px">${[['all',t('scopeAll')],['mine',esc(t('nameRecipes',cookName(S.user.id)))],['saved',t('scopeSaved')]].map(([k,l])=>`<button data-scope="${k}" class="${S.scope===k?'on':''}">${l}</button>`).join('')}</div>`:''}
  <div class="tools"><div class="search">${SRCH}<input id="lq" type="search" value="${esc(S.q)}" placeholder="${t('searchNameIng')}" aria-label="${t('searchNameIng')}" style="border-color:var(--line)"></div>
- <select id="sort" aria-label="${t('sortL')}"><option value="new">${t('sNew')}</option><option value="az">${t('sAz')}</option><option value="easy">${t('sEasy')}</option><option value="hard">${t('sHard')}</option></select></div>
+ <select id="sort" aria-label="${t('sortL')}"><option value="new">${t('sNew')}</option><option value="az">${t('sAz')}</option><option value="easy">${t('sEasy')}</option><option value="hard">${t('sHard')}</option></select><div class="seg viewsw" role="group" aria-label="${t('viewL')}"><button type="button" data-view="grid" class="${VIEW==='grid'?'on':''}" aria-pressed="${VIEW==='grid'}" aria-label="${t('viewGrid')}" title="${t('viewGrid')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" data-view="list" class="${VIEW==='list'?'on':''}" aria-pressed="${VIEW==='list'}" aria-label="${t('viewList')}" title="${t('viewList')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="5" height="5" rx="1"/><rect x="3.5" y="14" width="5" height="5" rx="1"/><path d="M12 6.5h8.5M12 9.5h5M12 15.5h8.5M12 18.5h5"/></svg></button></div></div>
  <div class="chips" style="margin-bottom:10px">${types.map(x=>`<button class="chip ${x===S.type?'on':''}" data-tchip="${esc(x)}">${esc(x==='All'?t('all'):x==='none'?t('noType'):typeName(x))}</button>`).join('')}</div>
  <div class="chips" style="margin-bottom:20px">${cats.map(c=>`<button class="chip sm2 ${c===S.cat?'on':''}" data-chip="${esc(c)}">${esc(c==='All'?t('all'):catName(c))}</button>`).join('')}</div>
- ${rs.length?`<div class="grid">${rs.map(card).join('')}</div>`:`<div class="empty">${S.recipes.length?`<h3>${t('nothing')}</h3><p>${t('nothingHint')}</p>`:emptyArt()+`<h3>${t('noRecipes')}</h3><p><a href="#add">${t('addFirst')}</a></p>`}</div>`}
+ ${rs.length?`<div class="${gridCls()}">${rs.map(card).join('')}</div>`:`<div class="empty">${S.recipes.length?`<h3>${t('nothing')}</h3><p>${t('nothingHint')}</p>`:emptyArt()+`<h3>${t('noRecipes')}</h3><p><a href="#add">${t('addFirst')}</a></p>`}</div>`}
  </div></section>`}
 
 function vCook(id){
  const p=S.profiles[id];const rs=S.recipes.filter(r=>r.owner===id).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
  if(!p&&!rs.length)return`<section class="b g"><div class="wrap empty">${S.loaded?`<h3>${t('notFound')}</h3>`:`<h3>${t('loading')}</h3>`}</div></section>`;
  return`${notice()}<section class="b g"><div class="wrap"><div class="cook" style="border:0;padding:0;margin-bottom:24px">${av(id).replace('class="av ','class="av big ')}<div><span class="note">${t('cookPage')}</span><h1>${esc(cookName(id))}</h1>${p&&p.bio?`<p style="margin:6px 0 0">${esc(p.bio)}</p>`:''}<div class="note" style="margin-top:4px">${t('cookRecipes',rs.length)}</div></div></div>
- ${rs.length?`<div class="grid">${rs.map(card).join('')}</div>`:`<p class="note">${t('noCookRecipes')}</p>`}</div></section>`}
+ ${rs.length?`<div class="${gridCls()}">${rs.map(card).join('')}</div>`:`<p class="note">${t('noCookRecipes')}</p>`}</div></section>`}
 
 function vRecipe(id){
  const r=S.recipes.find(x=>x.id===id);
@@ -649,6 +651,7 @@ app.addEventListener('click',async e=>{
  if(b.id==='google'){b.disabled=true;S.authErr='';try{try{sessionStorage.setItem('brucipe-after',S.after||'')}catch(x){}await API.signInGoogle()}catch(err){b.disabled=false;S.authErr=t('authErr',err&&err.message);render(true)}return}
  if(b.id==='shuf'){S.shuffle++;render(true)}
  if(b.dataset.scope){S.scope=b.dataset.scope;render(true)}
+ if(b.dataset.view){VIEW=b.dataset.view;try{localStorage.setItem('brucipe-view',VIEW)}catch(x){}render(true)}
  if(b.dataset.chip){S.cat=b.dataset.chip;render(true)}
  if(b.dataset.tchip){S.type=b.dataset.tchip;S.cat='All';render(true)}
  if(b.dataset.ty){readForm();S.draft.type=b.dataset.ty;render(true)}

@@ -68,7 +68,7 @@ section.b{padding-block:clamp(28px,4vw,56px)}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
 .cat{border:0;border-radius:16px;padding:16px;text-align:left;min-height:84px;background:var(--card);display:flex;flex-direction:column;justify-content:space-between}
 .cat b{font-size:17px}.cat span{color:var(--soft);font-size:13px}
-.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:14px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-bottom:14px;align-items:center}
 .tools select{width:auto}
 .empty{text-align:center;padding:40px 16px;color:var(--soft)}
 .empty svg{width:min(260px,70%);height:auto;margin-bottom:10px}
@@ -186,3 +186,27 @@ nav a.login{width:auto;border-radius:999px;padding:0 14px;background:var(--ink);
 .foot{border-top:1px solid var(--line);padding-block:20px;margin-top:24px;font-size:14px;color:var(--soft)}.foot .wrap{display:flex;gap:18px;flex-wrap:wrap}.foot a{color:var(--soft)}
 .hero h1{color:var(--warm)}
 a{color:var(--tomtx)}
+/* app view / list view */
+.viewsw button{min-height:44px;padding:0 12px;display:grid;place-items:center}
+.card .ln2{display:none}
+.card h3{overflow-wrap:anywhere}
+.grid.list{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.grid.list .card{flex-direction:row;align-items:center;gap:12px;padding:8px;border-radius:14px}
+.grid.list .card .ph{width:72px;height:72px;aspect-ratio:auto;flex:none;border-radius:10px}
+.grid.list .card .bd{padding:0 6px 0 0;min-width:0;flex:1}
+.grid.list .card h3{font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid.list .card .ln2{display:block;font-size:13px;line-height:1.4;color:var(--soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid.list .card .meta,.grid.list .card .by{display:none}
+@media(max-width:600px){
+.grid:not(.list):not(.tiles){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid:not(.list):not(.tiles) .card{border-radius:14px}
+.grid:not(.list):not(.tiles) .card .bd{padding:9px 10px 11px}
+.grid:not(.list):not(.tiles) .card h3{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid:not(.list):not(.tiles) .meta{font-size:12px;gap:2px 8px}
+.grid:not(.list):not(.tiles) .lvl i{width:7px;height:7px}
+.grid:not(.list):not(.tiles) .by{font-size:12px}
+.tools{grid-template-columns:minmax(0,1fr) auto}
+.tools .search{grid-column:1/-1}
+}
+nav .logo{flex:none}
+@media(max-width:600px){nav .logo{font-size:23px}nav .logo svg{width:32px;height:32px}nav a.add{display:none}}
