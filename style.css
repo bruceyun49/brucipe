@@ -1,15 +1,16 @@
 :root{color-scheme:light dark;
---bg:light-dark(#FDEFD6,#230A10);--ink:light-dark(#5C1020,#FDEFD6);--soft:light-dark(#86565C,#D8B9A9);
---sun:light-dark(#731328,#731328);--sunink:light-dark(#FDEFD6,#FDEFD6);
---tom:light-dark(#731328,#FDEFD6);--on:light-dark(#FDEFD6,#731328);--tomtx:light-dark(#731328,#FEC40B);
---warm:light-dark(#FEC40B,#FEC40B);--onwarm:light-dark(#5C1020,#5C1020);
---card:light-dark(#FFF8EA,#38111A);--line:light-dark(#EDD7B3,#56202C);
---field:light-dark(#FFFCF5,#2D0D15);--navbg:light-dark(#FFFDF8,#160509);--bowlin:light-dark(#4E0C1B,#CDB28A);--herb:light-dark(#E9AE00,#FEC40B);--font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+--bg:light-dark(#E4E5DB,#0E1F17);--ink:light-dark(#1A4532,#E9EAE1);--soft:light-dark(#4F6458,#A9B7AD);
+--sun:light-dark(#1A4532,#1A4532);--sunink:light-dark(#EEEEE6,#EEEEE6);
+--tom:light-dark(#1A4532,#E9EAE1);--on:light-dark(#EEEEE6,#1A4532);--tomtx:light-dark(#1A4532,#E7A25F);
+--warm:light-dark(#D98D42,#D98D42);--onwarm:light-dark(#12301F,#12301F);
+--card:light-dark(#F0F1EA,#16302A);--line:light-dark(#CFD1C3,#264A3C);
+--field:light-dark(#F7F7F2,#132A20);--herb:light-dark(#D98D42,#D98D42);
+--font:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Fraunces",Georgia,serif;--navbg:light-dark(#F4F4EF,#0B1912);--bowlin:light-dark(#0F2C20,#B9BBAE);--frontin:#B8722F}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;margin:0}
-h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}
 .g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -27,7 +28,7 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navbg);border-bottom:2px solid var(--line);box-shadow:0 6px 18px -10px rgba(80,10,25,.35)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navbg);z-index:6}
 nav .wrap{display:flex;align-items:center;gap:6px;min-height:60px;overflow-x:auto}
-nav .logo{font-family:'Baloo 2',var(--font);font-weight:800;letter-spacing:0;font-size:26px;line-height:1;margin-right:auto;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+nav .logo{font-family:var(--serif);font-weight:700;font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:-.01em;font-size:26px;line-height:1;margin-right:auto;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
 nav .tabs{display:flex;gap:2px}
 nav .tabs a{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;white-space:nowrap;font-size:15px}
 nav .tabs a svg{display:none}
@@ -237,7 +238,16 @@ body.menu-open nav .tabs{transform:none;visibility:visible;transition:transform 
 nav .tabs a{flex-direction:row;justify-content:flex-start;gap:14px;font-size:17px;padding:12px 14px;min-height:52px;border-radius:14px}
 nav .tabs a span{max-width:none}
 .drawhead{display:flex!important;align-items:center;justify-content:space-between;padding:0 0 10px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
-.drawtitle{font-family:'Baloo 2',var(--font);font-weight:800;font-size:24px;color:var(--ink)}
+.drawtitle{font-family:var(--serif);font-weight:700;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:24px;color:var(--ink)}
 .drawonly{display:flex!important}
 }
 @media(prefers-reduced-motion:reduce){nav .tabs{transition:none!important}}
+/* logo name + slogan */
+nav .logo .lname{display:flex;flex-direction:column;line-height:1}
+nav .logo .ln2{font-family:var(--font);font-weight:800;font-size:10.5px;letter-spacing:.02em;margin-top:3px;font-variation-settings:normal}
+@media(max-width:900px){nav .logo .ln2{display:none}}
+/* centered hero */
+.hero .wrap{text-align:center;justify-items:center}
+.hero p{margin-inline:auto}
+.hero .search{width:min(640px,100%);margin-inline:auto}
+nav .acct.av{box-shadow:0 0 0 2px var(--navbg),0 0 0 3.5px var(--line)}
