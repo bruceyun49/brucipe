@@ -67,11 +67,11 @@ const API = window.BRUCIPE_API || (configured && window.supabase ? makeApi() : n
 
 /* ================= language ================= */
 const T = {
-en: { privacy:'Privacy', terms:'Terms', home:'Home', recipes:'Recipes', cats:'Categories', grocery:'Grocery', add:'+ Add', langBtn:'한국어', login:'Log in',
+en: { privacy:'Privacy', terms:'Terms', home:'Home', recipes:'My Cookbook', explore:'Explore', cats:'Categories', grocery:'Grocery', add:'+ Add', langBtn:'한국어', login:'Log in',
 heroTitle:'What are we cooking today?', heroSub:n=>`${n} recipe${n>1?'s':''} from ${''}cooks like you. Search by name or by what's in the fridge.`, heroEmpty:'A shared recipe book. Add your first recipe — type it in, or paste a link and let it fill itself out.',
 searchPh:'Search recipes or ingredients…', addNew:'+ Add new recipe', makeList:'Make grocery list',
 spotlight:'Recipe for Today', spotTag:'Today', spotPinned:'Featured', share:'Share link', copied:'Link copied', shareFail:'Copy this link:', byCook:n=>`by ${n}`, cookRecipes:n=>`${n} recipe${n>1?'s':''}`, seeCook:n=>`See all of ${n}'s recipes →`, moreFrom:n=>`More from ${n}`,
-cooks:'Cooks', recent:'Recently added', seeAll:'See all', noRecipes:'No recipes yet', noRecipesHint:'Go to Recipes and tap “+ Add” to start the collection.',
+cooks:'Cooks', recent:'Recently added', seeAll:'See all', noRecipes:'No recipes yet', noRecipesHint:'Go to My Cookbook and tap “+ Add” to start the collection.', sortL2:'Sort by', typeL2:'Type', catL3:'Category', allTypes:'All types', allCats:'All categories', bookEmpty:'Your cookbook is empty', bookEmptyHint:'Add your own recipe, or save ones you like from Explore.', exploreEmpty:'No recipes from other cooks yet', exploreSub:'Recipes from other cooks', bookSub:'Your recipes and the ones you saved', fromMine:'From my cookbook', fromOthers:'From other cooks', searchTitle:q=>`Results for “${q}”`, noMatch:'No matches', more:'More options', backBook:'← My Cookbook', backExplore:'← Explore', myBook:'My Cookbook',
 all:'All', scopeAll:'Everyone', scopeMine:'My recipes', viewL:'View', viewGrid:'App view', viewList:'List view', nameRecipes:n=>`${n}'s Recipes`, scopeSaved:'Saved', searchNameIng:'Search name or ingredient…', sNew:'Newest', sAz:'A–Z', sEasy:'Easiest', sHard:'Hardest', sortL:'Sort',
 nothing:'Nothing matches', nothingHint:'Try another word or category.', addFirst:'Add your first one',
 notFound:'Recipe not found', back:'Back to recipes', loading:'Loading…', allRecipes:'← All recipes',
@@ -109,11 +109,11 @@ authErr:m=>m||'Something went wrong. Try again.', newPw:'Choose a new password',
 gateTitle:'Log in to use this', gateGro:'Log in to make grocery lists and keep your shopping history.', gateAdd:'Log in to add your own recipes.', gateSave:'Log in to save recipes you like.',
 account:'Your account', menu:'Menu', closeMenu:'Close menu', editProfile:'Edit profile', language:'Language', refLinks:'Reference links', refPh:'https://…', addLink:'+ Add link', removeLink:'Remove link', refHint:'Websites or videos this recipe comes from, or that help with it.', linksSchema:'Saved — but reference links need a database update: run supabase/schema.sql again in Supabase.', noBio:'No bio yet.', profilePhoto:'Profile photo', needSchema:'Profile photos need a database update: run supabase/schema.sql again in the Supabase SQL Editor.', changePhoto:'Change photo', addProfilePhoto:'Add photo', removePhoto2:'Remove', photoUploading:'Uploading…', photoHintP:'A square photo works best. It’s shown on your recipes and cook page.', yourName:'Display name', bio:'About you', bioPh:'Home cook in Houston. Loves Korean food.', saveProfile:'Save', profileSaved:'Saved.', logout:'Log out', viewMyPage:'View my cook page',
 cookPage:'Cook', noCookRecipes:'No public recipes yet.', notConfigured:'Two Bowls isn’t connected to its database yet. Fill in config.js — see the README.' },
-ko: { privacy:'개인정보 처리방침', terms:'이용약관', home:'홈', recipes:'레시피', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
+ko: { privacy:'개인정보 처리방침', terms:'이용약관', home:'홈', recipes:'내 요리책', explore:'둘러보기', cats:'카테고리', grocery:'장보기', add:'+ 추가', langBtn:'English', login:'로그인',
 heroTitle:'오늘은 뭘 만들까요?', heroSub:n=>`레시피 ${n}개가 모여 있어요. 요리 이름이나 냉장고 속 재료로 찾아보세요.`, heroEmpty:'함께 만드는 레시피북이에요. 첫 레시피를 직접 쓰거나, 링크를 붙여넣어 자동으로 채워보세요.',
 searchPh:'레시피나 재료 검색…', addNew:'+ 새 레시피 추가', makeList:'장보기 목록 만들기',
 spotlight:'오늘의 레시피', spotTag:'오늘', spotPinned:'추천', share:'링크 공유', copied:'링크를 복사했어요', shareFail:'이 링크를 복사하세요:', byCook:n=>`${n}님의 레시피`, cookRecipes:n=>`레시피 ${n}개`, seeCook:n=>`${n}님의 레시피 모두 보기 →`, moreFrom:n=>`${n}님의 다른 레시피`,
-cooks:'요리하는 사람들', recent:'최근 추가', seeAll:'전체 보기', noRecipes:'아직 레시피가 없어요', noRecipesHint:'레시피 메뉴에서 “+ 추가”를 눌러 시작해보세요.',
+cooks:'요리하는 사람들', recent:'최근 추가', seeAll:'전체 보기', noRecipes:'아직 레시피가 없어요', noRecipesHint:'내 요리책에서 “+ 추가”를 눌러 시작해보세요.', sortL2:'정렬', typeL2:'종류', catL3:'카테고리', allTypes:'모든 종류', allCats:'모든 카테고리', bookEmpty:'요리책이 비어 있어요', bookEmptyHint:'내 레시피를 추가하거나 둘러보기에서 마음에 드는 레시피를 저장하세요.', exploreEmpty:'아직 다른 사람의 레시피가 없어요', exploreSub:'다른 사람들의 레시피', bookSub:'내 레시피와 저장한 레시피', fromMine:'내 요리책에서', fromOthers:'다른 사람들의 레시피', searchTitle:q=>`“${q}” 검색 결과`, noMatch:'결과 없음', more:'더보기', backBook:'← 내 요리책', backExplore:'← 둘러보기', myBook:'내 요리책',
 all:'전체', scopeAll:'모두', scopeMine:'내 레시피', viewL:'보기 방식', viewGrid:'카드형', viewList:'목록형', nameRecipes:n=>`${n}님의 레시피`, scopeSaved:'저장함', searchNameIng:'요리 이름이나 재료 검색…', sNew:'최신순', sAz:'이름순', sEasy:'쉬운 순', sHard:'어려운 순', sortL:'정렬',
 nothing:'찾는 레시피가 없어요', nothingHint:'다른 단어나 카테고리로 찾아보세요.', addFirst:'첫 레시피 추가하기',
 notFound:'레시피를 찾을 수 없어요', back:'레시피 목록으로', loading:'불러오는 중…', allRecipes:'← 전체 레시피',
@@ -294,37 +294,38 @@ function vHome(){
 </div>
  </div></header>${notice()}${spot}
  ${cookIds.length>1?`<section class="b g" style="padding-top:0"><div class="wrap"><div class="row"><h2>${t('cooks')}</h2></div><div class="cooks">${cookIds.sort((a,b)=>cnt(b)-cnt(a)).map(id=>`<a href="#u-${esc(id)}">${av(id)}${esc(cookName(id))}<br><small>${t('cookRecipes',cnt(id))}</small></a>`).join('')}</div></div></section>`:''}
- ${recent.length?`<section class="b g" style="padding-top:0"><div class="wrap"><div class="row"><h2>${t('recent')}</h2><a href="#recipes" class="btn sm ghost">${t('seeAll')}</a></div><div class="${gridCls()}">${recent.map(card).join('')}</div></div></section>`
+ ${recent.length?`<section class="b g" style="padding-top:0"><div class="wrap"><div class="row"><h2>${t('recent')}</h2><a href="#explore" class="btn sm ghost">${t('seeAll')}</a></div><div class="${gridCls()}">${recent.map(card).join('')}</div></div></section>`
  :S.loaded?`<section class="b g"><div class="wrap empty"><h3>${t('noRecipes')}</h3><p>${t('noRecipesHint')}</p></div></section>`:''}`}
 
-function vCats(){
- const pub=S.recipes;
- const tile=(attr,key,label,list)=>{const cover=list.find(r=>(r.photos||[]).length)||{category:key,title:key};
-  return`<a class="card" href="#recipes" ${attr}="${esc(key)}"><div class="ph">${ph(cover)}</div><div class="bd"><h3>${esc(label)}</h3><div class="meta"><span>${list.length?t('cookRecipes',list.length):t('noneYet')}</span></div>${list.length?`<div class="meta" style="margin-top:2px"><span>${esc(list.slice(0,3).map(r=>r.title).join(' · '))}</span></div>`:''}</div></a>`};
- const g={};pub.forEach(r=>{const c=r.category||'Other';(g[c]=g[c]||[]).push(r)});
- const keys=Object.keys(g).sort((a,b)=>catName(a).localeCompare(catName(b)));const untyped=pub.filter(r=>!TYPES.includes(r.type));
- return`${notice()}<section class="b g"><div class="wrap"><div class="row"><div><h1>${t('catTitle')}</h1><p class="note" style="margin:8px 0 0">${t('catSub')}</p></div></div>
- <h2 style="margin:8px 0 14px">${t('typeL')}</h2><div class="grid tiles">${TYPES.map(x=>tile('data-tylink',x,typeName(x),pub.filter(r=>r.type===x))).join('')}${untyped.length?tile('data-tylink','none',t('noType'),untyped):''}</div>
- <h2 style="margin:36px 0 14px">${t('catL2')}</h2>${keys.length?`<div class="grid tiles">${keys.map(c=>tile('data-catlink',c,catName(c),g[c])).join('')}</div>`:`<p class="note">${t('noRecipes')}</p>`}
- </div></section>`}
-
-function vList(){
- const inScope=r=>S.scope==='mine'?mine(r):S.scope==='saved'?S.favs.has(r.id):true;
- const base=S.recipes.filter(inScope);
+const SORTS={new:(a,b)=>(b.created_at||'').localeCompare(a.created_at||''),az:(a,b)=>a.title.localeCompare(b.title),easy:(a,b)=>(a.level||1)-(b.level||1)||a.title.localeCompare(b.title),hard:(a,b)=>(b.level||1)-(a.level||1)||a.title.localeCompare(b.title)};
+const inBook=r=>S.user&&(mine(r)||S.favs.has(r.id));
+const others=r=>!S.user||!mine(r);
+const VIEWSW=()=>`<div class="seg viewsw" role="group" aria-label="${t('viewL')}"><button type="button" data-view="grid" class="${VIEW==='grid'?'on':''}" aria-pressed="${VIEW==='grid'}" aria-label="${t('viewGrid')}" title="${t('viewGrid')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" data-view="list" class="${VIEW==='list'?'on':''}" aria-pressed="${VIEW==='list'}" aria-label="${t('viewList')}" title="${t('viewList')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="5" height="5" rx="1"/><rect x="3.5" y="14" width="5" height="5" rx="1"/><path d="M12 6.5h8.5M12 9.5h5M12 15.5h8.5M12 18.5h5"/></svg></button></div>`;
+function vList(kind){
+ if(kind==='book'&&!S.user)return gate(t('gateAdd'));
+ const base=S.recipes.filter(kind==='book'?inBook:others);
  const tyOk=r=>S.type==='All'||(S.type==='none'?!TYPES.includes(r.type):r.type===S.type);
  const types=['All',...TYPES.filter(x=>base.some(r=>r.type===x)),...(base.some(r=>!TYPES.includes(r.type))?['none']:[])];
  const cats=['All',...[...new Set(base.filter(tyOk).map(r=>r.category||'Other'))].sort((a,b)=>catName(a).localeCompare(catName(b)))];
  if(!types.includes(S.type))S.type='All';if(!cats.includes(S.cat))S.cat='All';
- let rs=base.filter(r=>tyOk(r)&&(S.cat==='All'||(r.category||'Other')===S.cat)&&matches(r,S.q));
- const so={new:(a,b)=>(b.created_at||'').localeCompare(a.created_at||''),az:(a,b)=>a.title.localeCompare(b.title),easy:(a,b)=>(a.level||1)-(b.level||1)||a.title.localeCompare(b.title),hard:(a,b)=>(b.level||1)-(a.level||1)||a.title.localeCompare(b.title)};
- rs.sort(so[S.sort]);
- return`${notice()}<section class="b g"><div class="wrap"><div class="row"><h1>${S.user&&S.scope==='mine'?esc(t('nameRecipes',cookName(S.user.id))):t('recipes')}</h1><a class="btn red sm" href="#add">${t('add')}</a></div>
- ${S.user?`<div class="seg" role="group" style="margin-bottom:14px">${[['all',t('scopeAll')],['mine',esc(t('nameRecipes',cookName(S.user.id)))],['saved',t('scopeSaved')]].map(([k,l])=>`<button data-scope="${k}" class="${S.scope===k?'on':''}">${l}</button>`).join('')}</div>`:''}
- <div class="tools"><div class="search">${SRCH}<input id="lq" type="search" value="${esc(S.q)}" placeholder="${t('searchNameIng')}" aria-label="${t('searchNameIng')}" style="border-color:var(--line)"></div>
- <select id="sort" aria-label="${t('sortL')}"><option value="new">${t('sNew')}</option><option value="az">${t('sAz')}</option><option value="easy">${t('sEasy')}</option><option value="hard">${t('sHard')}</option></select><div class="seg viewsw" role="group" aria-label="${t('viewL')}"><button type="button" data-view="grid" class="${VIEW==='grid'?'on':''}" aria-pressed="${VIEW==='grid'}" aria-label="${t('viewGrid')}" title="${t('viewGrid')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" data-view="list" class="${VIEW==='list'?'on':''}" aria-pressed="${VIEW==='list'}" aria-label="${t('viewList')}" title="${t('viewList')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="5" height="5" rx="1"/><rect x="3.5" y="14" width="5" height="5" rx="1"/><path d="M12 6.5h8.5M12 9.5h5M12 15.5h8.5M12 18.5h5"/></svg></button></div></div>
- <div class="chips" style="margin-bottom:10px">${types.map(x=>`<button class="chip ${x===S.type?'on':''}" data-tchip="${esc(x)}">${esc(x==='All'?t('all'):x==='none'?t('noType'):typeName(x))}</button>`).join('')}</div>
- <div class="chips" style="margin-bottom:20px">${cats.map(c=>`<button class="chip sm2 ${c===S.cat?'on':''}" data-chip="${esc(c)}">${esc(c==='All'?t('all'):catName(c))}</button>`).join('')}</div>
- ${rs.length?`<div class="${gridCls()}">${rs.map(card).join('')}</div>`:`<div class="empty">${S.recipes.length?`<h3>${t('nothing')}</h3><p>${t('nothingHint')}</p>`:emptyArt()+`<h3>${t('noRecipes')}</h3><p><a href="#add">${t('addFirst')}</a></p>`}</div>`}
+ const rs=base.filter(r=>tyOk(r)&&(S.cat==='All'||(r.category||'Other')===S.cat)&&matches(r,S.q)).sort(SORTS[S.sort]);
+ const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`;
+ const dd=(id,label,html)=>`<label class="dd"><span>${label}</span><select id="${id}">${html}</select></label>`;
+ const empty=kind==='book'?(base.length?`<h3>${t('nothing')}</h3><p>${t('nothingHint')}</p>`:emptyArt()+`<h3>${t('bookEmpty')}</h3><p>${t('bookEmptyHint')}</p><div class="acts" style="justify-content:center"><a class="btn red" href="#add">${t('add')}</a><a class="btn ghost" href="#explore">${t('explore')}</a></div>`)
+  :(base.length?`<h3>${t('nothing')}</h3><p>${t('nothingHint')}</p>`:emptyArt()+`<h3>${t('exploreEmpty')}</h3>`);
+ return`${notice()}<section class="b g"><div class="wrap"><div class="row"><div><h1>${kind==='book'?t('recipes'):t('explore')}</h1><p class="note" style="margin:6px 0 0">${kind==='book'?t('bookSub'):t('exploreSub')}</p></div>${kind==='book'?`<a class="btn red sm" href="#add">${t('add')}</a>`:''}</div>
+ <div class="tools"><div class="search">${SRCH}<input id="lq" type="search" value="${esc(S.q)}" placeholder="${t('searchNameIng')}" aria-label="${t('searchNameIng')}" style="border-color:var(--line)"></div>${VIEWSW()}</div>
+ <div class="filters">${dd('sort',t('sortL2'),[['new',t('sNew')],['az',t('sAz')],['easy',t('sEasy')],['hard',t('sHard')]].map(([v,l])=>opt(v,l,S.sort)).join(''))}
+ ${dd('ftype',t('typeL2'),types.map(x=>opt(x,x==='All'?t('allTypes'):x==='none'?t('noType'):typeName(x),S.type)).join(''))}
+ ${dd('fcat',t('catL3'),cats.map(c=>opt(c,c==='All'?t('allCats'):catName(c),S.cat)).join(''))}</div>
+ ${rs.length?`<div class="${gridCls()}">${rs.map(card).join('')}</div>`:`<div class="empty">${empty}</div>`}
+ </div></section>`}
+function vSearch(){
+ const q=S.q.trim();const hit=r=>matches(r,q);
+ const my=S.user?S.recipes.filter(r=>inBook(r)&&hit(r)).sort(SORTS.az):[];const ot=S.recipes.filter(r=>others(r)&&!(S.user&&S.favs.has(r.id))&&hit(r)).sort(SORTS.az);
+ const sec=(title,list)=>`<div class="row" style="margin-top:28px"><h2>${title} <span class="note" style="font-size:15px;font-weight:600">${list.length}</span></h2></div>${list.length?`<div class="${gridCls()}">${list.map(card).join('')}</div>`:`<p class="note">${t('noMatch')}</p>`}`;
+ return`${notice()}<section class="b g"><div class="wrap"><form class="search" id="ss">${SRCH}<input id="sq" type="search" value="${esc(S.q)}" placeholder="${t('searchPh')}" aria-label="${t('searchPh')}" style="border-color:var(--line)"></form>
+ ${q?`<h1 style="margin-top:24px;font-size:clamp(26px,4vw,38px)">${esc(t('searchTitle',q))}</h1>${S.user?sec(t('fromMine'),my):''}${sec(t('fromOthers'),ot)}`:''}
  </div></section>`}
 
 function vCook(id){
@@ -339,7 +340,7 @@ function vRecipe(id){
  const ps=r.photos||[],k=S.scale,inList=!!S.gro.sel[r.id],own=mine(r),fav=S.favs.has(r.id),admin=S.me&&S.me.is_admin,isPin=S.pin&&S.pin.recipe_id===r.id;
  const refs=(Array.isArray(r.links)&&r.links.length?r.links:r.source?[r.source]:[]).filter(u=>/^https?:\/\//.test(u)).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return{u,h}});
  return`${notice()}<section class="b g"><div class="wrap">
- <p style="margin:0 0 14px"><a href="#recipes" style="color:var(--soft)">${t('allRecipes')}</a></p>
+ <div class="rtop"><a href="${inBook(r)?'#recipes':'#explore'}" style="color:var(--soft)">${inBook(r)?t('backBook'):t('backExplore')}</a>${own?`<div class="kebab"><button type="button" class="btn ghost sm" id="kebab" aria-label="${t('more')}" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="kmenu" id="kmenu" role="menu" hidden><a role="menuitem" href="#edit-${esc(r.id)}">${t('edit')}</a><button type="button" role="menuitem" id="del" class="danger">${t('del')}</button></div></div>`:''}</div>
  <div class="rhead"><div><div class="gal" id="gal" tabindex="0">${ps.length?ps.map(p=>`<div><img src="${esc(pURL(p))}" alt="${esc(r.title)}"></div>`).join(''):`<div>${ph(r)}</div>`}</div>
  ${ps.length>1?`<div class="galnav"><button class="btn sm ghost" data-g="-1" aria-label="${t('prevPh')}">‹</button><button class="btn sm ghost" data-g="1" aria-label="${t('nextPh')}">›</button></div>`:''}</div>
  <div><span class="note">${esc(tcLine(r))}</span><h1 style="margin-top:6px">${esc(r.title)}</h1>
@@ -348,7 +349,7 @@ function vRecipe(id){
  <div class="stats"><div class="stat"><small>${t('level')}</small><b>${lvl(r.level)}</b></div><div class="stat"><small>${t('time')}</small><b>${r.time_min?esc(r.time_min)+' '+t('min'):'—'}</b></div><div class="stat"><small>${t('serves')}</small><b>${r.servings?esc(fmtQ(r.servings*k)):'—'}</b></div></div>
  ${r.notes?`<p>${esc(r.notes)}</p>`:''}
  <div class="acts"><button class="btn red" id="togg">${inList?t('onList'):t('addList')}</button><button class="btn ghost" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg><span>${t('share')}</span></button>
- ${own?`<a class="btn ghost" href="#edit-${esc(r.id)}">${t('edit')}</a><button class="btn ghost" id="del">${t('del')}</button>`:`<button class="btn ghost heart ${fav?'on':''}" id="fav">${fav?t('saved'):t('save')}</button>`}
+ ${own?'':`<button class="btn ghost heart ${fav?'on':''}" id="fav">${fav?t('saved'):t('save')}</button>`}
  ${admin&&r.is_public!==false?`<button class="btn ghost" id="pin">${isPin?t('unpin'):t('pin')}</button>`:''}</div>
  <div id="delc" hidden class="msg err" style="margin-top:12px">${esc(t('delQ',r.title))} <button class="btn sm red" id="dely">${t('del')}</button> <button class="btn sm ghost" id="deln">${t('keep')}</button></div>
  ${refs.length?`<div class="refs"><span class="note">${t('refLinks')}</span>${refs.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener nofollow">${esc(x.h)} ↗</a>`).join('')}</div>`:''}
@@ -488,7 +489,7 @@ function vMe(){
  <h1 style="font-size:30px">${esc(cookName(S.user.id))}</h1>
  <p style="margin:0;color:${p.bio?'var(--ink)':'var(--soft)'}">${esc(p.bio||t('noBio'))}</p>
  <div class="note">${esc(S.user.email||'')} · ${t('cookRecipes',n)}</div></div>
- <div class="acts" style="justify-content:center"><button type="button" class="btn red" id="meedit">${t('editProfile')}</button><a class="btn ghost" href="#u-${esc(S.user.id)}">${t('viewMyPage')}</a></div>
+ <div class="acts" style="justify-content:center"><button type="button" class="btn red" id="meedit">${t('editProfile')}</button><a class="btn ghost" href="#recipes">${t('myBook')}</a></div>
  <div class="setrow"><span>${t('language')}</span><div class="seg" role="group" aria-label="${t('language')}"><button type="button" data-lang="en" class="${LANG==='en'?'on':''}" aria-pressed="${LANG==='en'}">English</button><button type="button" data-lang="ko" class="${LANG==='ko'?'on':''}" aria-pressed="${LANG==='ko'}">한국어</button></div></div>
  <button type="button" class="btn ghost" id="logout">${t('logout')}</button></div></section>`;
  return`${notice()}<section class="b g"><form class="auth" id="mef"><div class="cook" style="border:0;padding:0">${av(S.user.id)}<div><h1 style="font-size:28px">${t('editProfile')}</h1><div class="note">${esc(S.user.email||'')} · ${t('cookRecipes',n)}</div></div></div>
@@ -503,23 +504,24 @@ function vMe(){
 /* ================= render & routing ================= */
 function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';
  for(const [p,v] of [['r-','recipe'],['edit-','edit'],['u-','cook']])if(h.startsWith(p))return[v,h.slice(p.length)];
- return[['home','recipes','categories','grocery','history','add','login','me'].includes(h)?h:'home']}
-let lastView='';
+ return[['home','recipes','explore','search','grocery','history','add','login','me'].includes(h)?h:'home']}
+let lastView='',lastV='';
 function renderNav(){
  document.documentElement.lang=LANG;
  document.querySelectorAll('nav [data-k], footer [data-k]').forEach(a=>a.textContent=t(a.dataset.k));document.querySelectorAll('[data-lang="toggle"]').forEach(b=>b.textContent=t('langBtn'));$('#menubtn').setAttribute('aria-label',t('menu'));$('#menuclose').setAttribute('aria-label',t('closeMenu'));
  $('#acct').innerHTML=S.user?`<a class="acct av" href="#me" style="background:${avColor(S.user.id)};color:#fff" aria-label="${t('account')}">${avInner(S.user.id)}</a>`:`<a class="acct login" href="#login">${t('login')}</a>`;
- const[v]=route();document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='recipe'||v==='cook'?'recipes':v==='edit'?'add':v)));}
+ const[v]=route();document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='recipe'?(S.recipes.some(r=>r.id===route()[1]&&inBook(r))?'recipes':'explore'):v==='cook'||v==='search'?'explore':v==='edit'?'recipes':v)));}
 function render(keepScroll){
  renderNav();
  if(!API){app.innerHTML=`<section class="b g"><div class="wrap empty">${emptyArt()}<h3>${t('notConfigured')}</h3></div></section>`;return}
  const[v,id]=route();
  const ae=document.activeElement,focused=ae&&ae.id,sel=focused&&ae.selectionStart,extV=$('#ext')?$('#ext').value:'';
  const keepAuth=['a-em','a-name'].map(k=>[k,$('#'+k)&&$('#'+k).value]);
- app.innerHTML=v==='home'?vHome():v==='recipes'?vList():v==='categories'?vCats():v==='recipe'?vRecipe(id):v==='cook'?vCook(id):v==='grocery'?vGro():v==='history'?vHist():v==='login'?vLogin():v==='me'?vMe():v==='add'?vForm(null):vForm(id);
- if(v==='recipes')$('#sort').value=S.sort;if(v==='history'&&$('#hsort'))$('#hsort').value=S.hsort;
+ if((v==='recipes'||v==='explore')&&lastV&&lastV!==v&&lastV!=='recipe'){S.q='';S.type='All';S.cat='All'}
+ app.innerHTML=v==='home'?vHome():v==='recipes'?vList('book'):v==='explore'?vList('explore'):v==='search'?vSearch():v==='recipe'?vRecipe(id):v==='cook'?vCook(id):v==='grocery'?vGro():v==='history'?vHist():v==='login'?vLogin():v==='me'?vMe():v==='add'?vForm(null):vForm(id);
+ if(v==='history'&&$('#hsort'))$('#hsort').value=S.hsort;
  for(const[k,val]of keepAuth)if(val&&$('#'+k))$('#'+k).value=val;
- const key=v+(id||'');if(key!==lastView&&!keepScroll)window.scrollTo(0,0);lastView=key;
+ const key=v+(id||'');if(key!==lastView&&!keepScroll)window.scrollTo(0,0);lastView=key;lastV=v;
  if(extV&&$('#ext'))$('#ext').value=extV;
  if(focused){const el=document.getElementById(focused);if(el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA')){el.focus();try{el.setSelectionRange(sel,sel)}catch(e){}}}
  if(focused==='ext'&&$('#ext'))showSug();}
@@ -533,6 +535,8 @@ $('#scrim').addEventListener('click',()=>setMenu(false));
 $('#navmenu').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))setMenu(false)});
 function setLang(l){readForm();if(S.draft)S.draft.category=catKey(S.draft.category);LANG=l==='ko'?'ko':'en';if(S.draft)S.draft.category=catName(S.draft.category);try{localStorage.setItem('brucipe-lang',LANG)}catch(e){}render(true)}
+document.addEventListener('click',e=>{const km=document.getElementById('kmenu');if(km&&!km.hidden&&!e.target.closest('.kebab')){km.hidden=true;$('#kebab').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{const km=document.getElementById('kmenu');if(e.key==='Escape'&&km&&!km.hidden){km.hidden=true;$('#kebab').focus()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.preventDefault();setLang(b.dataset.lang==='toggle'?(LANG==='en'?'ko':'en'):b.dataset.lang)}});
 
 /* ================= loading ================= */
@@ -643,7 +647,7 @@ async function saveTrip(b){
 app.addEventListener('input',e=>{const x=e.target;
  if(x.id==='lq'){S.q=x.value;render(true)}if(x.id==='gq'){S.gq=x.value;render(true)}if(x.id==='hsq'){S.hs=x.value;render(true)}if(x.id==='ext')showSug()});
 app.addEventListener('change',e=>{const x=e.target;
- if(x.id==='sort'){S.sort=x.value;render(true)}if(x.id==='hsort'){S.hsort=x.value;render(true)}
+ if(x.id==='sort'){S.sort=x.value;render(true)}if(x.id==='ftype'){S.type=x.value;S.cat='All';render(true)}if(x.id==='fcat'){S.cat=x.value;render(true)}if(x.id==='hsort'){S.hsort=x.value;render(true)}
  if(x.id==='sv-date')S.svDate=x.value;if(x.name==='svw'){S.svWhat=x.value;render(true)}if(x.id==='sv-clear')S.svClear=x.checked;
  if(x.id==='f-ph'&&x.files.length){addPhotos([...x.files]);x.value=''}
  if(x.id==='m-ph'&&x.files.length){setAvatar(x.files[0]);x.value=''}
@@ -651,7 +655,7 @@ app.addEventListener('change',e=>{const x=e.target;
  if(x.dataset.chk!=null){const k=x.dataset.chk;if(x.checked)S.gro.chk[k]=true;else delete S.gro.chk[k];render(true);saveGro()}
  if(x.dataset.ex!=null){S.gro.extra[+x.dataset.ex].done=x.checked;render(true);saveGro()}});
 app.addEventListener('submit',async e=>{const x=e.target;
- if(x.id==='hs'){e.preventDefault();S.q=$('#hq').value;S.cat='All';S.type='All';S.scope='all';location.hash='recipes'}
+ if(x.id==='hs'||x.id==='ss'){e.preventDefault();S.q=(x.id==='hs'?$('#hq'):$('#sq')).value;if(location.hash==='#search')render();else location.hash='search'}
  if(x.id==='rf')saveRecipe(e);
  if(x.id==='exf'){e.preventDefault();if(sugAct>=0){pickSug(sugAct);return}addExtra($('#ext').value);render(true);$('#ext').value='';$('#ext').focus()}
  if(x.id==='af'){e.preventDefault();S.authErr='';S.authMsg='';const em=$('#a-em').value.trim(),pw=$('#a-pw').value;$('#asub').disabled=true;
@@ -689,7 +693,8 @@ app.addEventListener('click',async e=>{
  if(b.id==='togg'){if(!S.user){S.after=location.hash;S.authMode='login';location.hash='login';return}const id=route()[1];if(S.gro.sel[id])delete S.gro.sel[id];else S.gro.sel[id]=1;render(true);saveGro()}
  if(b.id==='fav'){if(!S.user){S.after=location.hash;S.authMode='login';location.hash='login';return}const id=route()[1],on=!S.favs.has(id);on?S.favs.add(id):S.favs.delete(id);render(true);try{await API.setFavorite(id,on)}catch(err){on?S.favs.delete(id):S.favs.add(id);render(true)}}
  if(b.id==='pin'){const id=route()[1];const v=S.pin&&S.pin.recipe_id===id?{}:{recipe_id:id};b.disabled=true;try{await API.setSpotlight(v);S.pin=v}catch(err){S.err=t('errSave',err&&err.message)}render(true)}
- if(b.id==='del')$('#delc').hidden=false;if(b.id==='deln')$('#delc').hidden=true;
+ if(b.id==='kebab'){const m=$('#kmenu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));return}
+ if(b.id==='del'){$('#kmenu').hidden=true;$('#delc').hidden=false;$('#delc').scrollIntoView({block:'nearest'})}if(b.id==='deln')$('#delc').hidden=true;
  if(b.id==='dely'){const id=route()[1],r=S.recipes.find(x=>x.id===id);b.disabled=true;try{await API.deleteRecipe(id,r&&r.photos);if(S.gro.sel[id]){delete S.gro.sel[id];saveGro()}await reload();location.hash='recipes'}catch(err){b.disabled=false;S.err=t('errDel');render(true)}}
  if(b.dataset.l){readForm();S.draft.level=+b.dataset.l;render(true)}
  if(b.dataset.rm!=null){readForm();S.draft.photos.splice(+b.dataset.rm,1);render(true)}

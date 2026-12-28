@@ -251,3 +251,19 @@ nav .logo .ln2{font-family:var(--font);font-weight:800;font-size:10.5px;letter-s
 .hero p{margin-inline:auto}
 .hero .search{width:min(640px,100%);margin-inline:auto}
 nav .acct.av{box-shadow:0 0 0 2px var(--navbg),0 0 0 3.5px var(--line)}
+/* cookbook / explore filters */
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.dd{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
+.dd select{width:100%}
+@media(max-width:600px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .dd:first-child{grid-column:1/-1}}
+/* recipe top row + three-dot menu */
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
+.kebab{position:relative}
+#kebab{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+.kmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgb(0 0 0/.16);padding:6px;display:flex;flex-direction:column}
+.kmenu[hidden]{display:none}
+.kmenu a,.kmenu button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:9px;font:600 15px var(--font);color:var(--ink)}
+.kmenu a:hover,.kmenu button:hover,.kmenu a:focus-visible,.kmenu button:focus-visible{background:var(--field)}
+.kmenu .danger{color:#B3261E}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kmenu .danger{color:#FF8A80}}:root[data-theme=dark] .kmenu .danger{color:#FF8A80}
+.tools .viewsw{justify-self:end}@media(max-width:900px){.tools{grid-template-columns:minmax(0,1fr) auto}.tools .search{grid-column:auto}}
